@@ -7,7 +7,6 @@ build/
 .next/
 out/
 *.tsbuildinfo
-dist/
 frontend/dist-test/
 frontend/.next/
 frontend/out/
@@ -38,11 +37,10 @@ coverage/
 test-results/
 .cache/
 .vercel
-err*.txt
-out*.txt
-*.txt
-out*
-err*
+/err*.txt
+/out*.txt
+/err*.log
+/out*.log
 
 # IDE/Editor configurations
 .vscode/
