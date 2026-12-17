@@ -89,7 +89,7 @@ export default function CvMakerPage() {
         }
       });
     } else {
-      const draft = localStorage.getItem("beleqet_cv_draft");
+      const draft = localStorage.getItem("yene_sira_cv_draft");
       if (draft)
         try {
           setCv(JSON.parse(draft));
@@ -128,7 +128,7 @@ export default function CvMakerPage() {
       });
       setSaved(response.ok);
     } else {
-      localStorage.setItem("beleqet_cv_draft", JSON.stringify(cv));
+      localStorage.setItem("yene_sira_cv_draft", JSON.stringify(cv));
       setSaved(true);
     }
   }

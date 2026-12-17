@@ -129,7 +129,7 @@ export class EscrowService {
             callback_url: this.config.get<string>('CHAPA_CALLBACK_URL'),
             return_url: this.config.get<string>('CHAPA_RETURN_URL'),
             customization: {
-              title: 'Beleqet Escrow',
+              title: 'Yene Sira Escrow',
               description: `Payment for Gig - ${job.title}`.replace(/[^a-zA-Z0-9\-_\.\s]/g, '').substring(0, 50),
             }
           }),

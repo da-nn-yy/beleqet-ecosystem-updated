@@ -30,7 +30,7 @@ describe('KycController', () => {
   });
 
   describe('submitKyc', () => {
-    const mockUser = { userId: 'user-1', email: 'test@beleqet.com', role: 'FREELANCER' };
+    const mockUser = { userId: 'user-1', email: 'test@yenesira.com', role: 'FREELANCER' };
     const mockFile = { buffer: Buffer.from('test'), originalname: 'test.jpg', mimetype: 'image/jpeg' } as KycUploadFile;
 
     it('should throw BadRequestException if files are missing', async () => {
@@ -94,7 +94,7 @@ describe('KycController', () => {
 
   describe('getStatus', () => {
     it('should return user status from service', async () => {
-      const mockUser = { userId: 'user-1', email: 'test@beleqet.com', role: 'FREELANCER' };
+      const mockUser = { userId: 'user-1', email: 'test@yenesira.com', role: 'FREELANCER' };
       mockKycService.getVerificationStatus.mockResolvedValue({ status: KycStatus.PENDING });
 
       const result = await controller.getStatus(mockUser);
@@ -105,7 +105,7 @@ describe('KycController', () => {
   });
 
   describe('admin manual overrides', () => {
-    const mockAdmin = { userId: 'admin-1', email: 'admin@beleqet.com', role: 'ADMIN' };
+    const mockAdmin = { userId: 'admin-1', email: 'admin@yenesira.com', role: 'ADMIN' };
 
     it('should invoke approve verification service', async () => {
       mockKycService.approveVerification.mockResolvedValue({ status: KycStatus.APPROVED });

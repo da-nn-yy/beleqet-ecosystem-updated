@@ -53,7 +53,7 @@ export function getSeoConfig(): SeoConfig {
     defaultDescription:
       "Search verified jobs from trusted employers across Ethiopia. Discover thousands of job opportunities, get instant alerts on Telegram, and apply faster with Yene Sira.",
     defaultOgImage: "/og-default.png",
-    twitterHandle: "@BeleqetJobs",
+    twitterHandle: "@YeneSiraJobs",
     defaultLocale: "en",
     supportedLocales: ["en"],
     themeColor: "#006633",
@@ -61,7 +61,7 @@ export function getSeoConfig(): SeoConfig {
       name: "Yene Sira",
       logo: `${siteUrl}/logo.png`,
       url: siteUrl,
-      email: "support@beleqet.com",
+      email: "support@yenesira.com",
       address: "Addis Ababa, Ethiopia",
     },
   };

@@ -1,7 +1,7 @@
 {
   "info": {
-    "name": "Beleqet API",
-    "description": "Beleqet Hiring Platform — Jobs Board, Freelance Marketplace, BeleqetSafe Escrow.\n\nNote: Full interactive API documentation (Swagger UI) is automatically available at http://localhost:4000/api/docs when running the backend in development mode.",
+    "name": "Yene Sira API",
+    "description": "Yene Sira Hiring Platform — Jobs Board, Freelance Marketplace, YeneSiraSafe Escrow.\n\nNote: Full interactive API documentation (Swagger UI) is automatically available at http://localhost:4000/api/docs when running the backend in development mode.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [

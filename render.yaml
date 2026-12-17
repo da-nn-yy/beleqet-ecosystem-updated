@@ -1,20 +1,20 @@
 databases:
-  - name: beleqet-postgres
+  - name: yene-sira-postgres
     plan: free
     region: oregon
-    databaseName: beleqet
-    user: beleqet
+    databaseName: yenesira
+    user: yenesira
 
 services:
   - type: keyvalue
-    name: beleqet-redis
+    name: yene-sira-redis
     plan: free
     region: oregon
     maxmemoryPolicy: noeviction
     ipAllowList: []
 
   - type: web
-    name: beleqet-backend
+    name: yene-sira-backend
     runtime: docker
     plan: free
     region: oregon
@@ -27,23 +27,23 @@ services:
         value: production
       - key: DATABASE_URL
         fromDatabase:
-          name: beleqet-postgres
+          name: yene-sira-postgres
           property: connectionString
       - key: FRONTEND_URL
-        value: https://beleqet-frontend.onrender.com
+        value: https://yene-sira-frontend.onrender.com
       - key: REDIS_HOST
         fromService:
-          name: beleqet-redis
+          name: yene-sira-redis
           type: keyvalue
           property: host
       - key: REDIS_PORT
         fromService:
-          name: beleqet-redis
+          name: yene-sira-redis
           type: keyvalue
           property: port
       - key: REDIS_PASSWORD
         fromService:
-          name: beleqet-redis
+          name: yene-sira-redis
           type: keyvalue
           property: password
       - key: REDIS_TLS
@@ -97,16 +97,16 @@ services:
       - key: CHAPA_WEBHOOK_SECRET
         sync: false
       - key: CHAPA_CALLBACK_URL
-        value: https://beleqet-backend.onrender.com/api/v1/escrow/callback
+        value: https://yene-sira-backend.onrender.com/api/v1/escrow/callback
       - key: CHAPA_RETURN_URL
-        value: https://beleqet-frontend.onrender.com/freelance/payment-success
+        value: https://yene-sira-frontend.onrender.com/freelance/payment-success
 
   - type: web
-    name: beleqet-frontend
+    name: yene-sira-frontend
     runtime: node
     plan: free
     region: oregon
-    rootDir: beleqet-jobs-nextjs
+    rootDir: yene-sira-jobs-nextjs
     buildCommand: npm ci && npm run build
     startCommand: npm start
     autoDeploy: true
@@ -115,7 +115,7 @@ services:
       - key: NODE_ENV
         value: production
       - key: NEXT_PUBLIC_API_URL
-        value: https://beleqet-backend.onrender.com/api/v1
+        value: https://yene-sira-backend.onrender.com/api/v1
       - key: GROQ_API_KEY
         sync: false
       - key: GROQ_MODEL

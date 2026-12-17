@@ -67,11 +67,11 @@ export class AlertingService {
    * @param payload - Alert details including severity and description
    */
   private async sendEmailAlert(payload: AlertPayload): Promise<void> {
-    const adminEmail = this.config.get<string>('SECURITY_ADMIN_EMAIL') || 'security@beleqet.com';
+    const adminEmail = this.config.get<string>('SECURITY_ADMIN_EMAIL') || 'security@yenesira.com';
 
     await this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
       to: adminEmail,
-      subject: `[${escapeHtml(payload.severity)}] Beleqet Anomaly Detected: ${escapeHtml(payload.title)}`,
+      subject: `[${escapeHtml(payload.severity)}] Yene Sira Anomaly Detected: ${escapeHtml(payload.title)}`,
       html: `<p><strong>Anomaly Detected</strong></p>
              <p><strong>Title:</strong> ${escapeHtml(payload.title)}</p>
              <p><strong>Severity:</strong> ${escapeHtml(payload.severity)}</p>

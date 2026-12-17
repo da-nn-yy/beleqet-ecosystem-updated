@@ -62,11 +62,11 @@ export class CreatePaypalOrderDto {
   currency: string;
 
   /**
-   * Beleqet user UUID for associating the payment record.
+   * Yene Sira user UUID for associating the payment record.
    * Stored as `custom_id` on the PayPal order (not raw email/name).
    */
   @ApiProperty({
-    description: 'UUID of the Beleqet user initiating the payment',
+    description: 'UUID of the Yene Sira user initiating the payment',
     example: '550e8400-e29b-41d4-a716-446655440000',
   })
   @IsUUID()
@@ -90,7 +90,7 @@ export class CreatePaypalOrderDto {
    */
   @ApiPropertyOptional({
     description: 'Payment description shown in payer PayPal account',
-    example: 'Beleqet Premium Job Posting',
+    example: 'Yene Sira Premium Job Posting',
     maxLength: 127,
   })
   @IsOptional()
@@ -104,7 +104,7 @@ export class CreatePaypalOrderDto {
    */
   @ApiPropertyOptional({
     description: 'Return URL after PayPal approval (must be HTTPS in prod)',
-    example: 'https://beleqet.com/payment/success',
+    example: 'https://yenesira.com/payment/success',
   })
   @IsOptional()
   @IsUrl({ require_tld: false })
@@ -115,7 +115,7 @@ export class CreatePaypalOrderDto {
    */
   @ApiPropertyOptional({
     description: 'Cancel URL if payer cancels at PayPal',
-    example: 'https://beleqet.com/payment/cancel',
+    example: 'https://yenesira.com/payment/cancel',
   })
   @IsOptional()
   @IsUrl({ require_tld: false })

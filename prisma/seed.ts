@@ -4,7 +4,7 @@ import * as bcrypt from 'bcryptjs';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Seeding Beleqet database...');
+  console.log('🌱 Seeding Yene Sira database...');
 
   const adminEmail = process.env.ADMIN_EMAIL?.toLowerCase().trim();
   const adminPassword = process.env.ADMIN_PASSWORD;
@@ -132,12 +132,12 @@ async function main() {
   const bySlug = Object.fromEntries(categories.map((c) => [c.slug, c.id]));
 
   const employer = await prisma.user.upsert({
-    where: { email: 'employer@beleqet.demo' },
+    where: { email: 'employer@yenesira.demo' },
     update: {},
     create: {
-      email: 'employer@beleqet.demo',
+      email: 'employer@yenesira.demo',
       passwordHash: await bcrypt.hash('Password123!', 10),
-      firstName: 'Beleqet',
+      firstName: 'Yene Sira',
       lastName: 'Employer',
       role: 'EMPLOYER',
       emailVerified: true,
@@ -149,7 +149,7 @@ async function main() {
     update: {},
     create: {
       userId: employer.id,
-      name: 'Beleqet Talent Network',
+      name: 'Yene Sira Talent Network',
       description: 'Connecting Ethiopian employers with verified talent across the country.',
       location: 'Addis Ababa',
       verified: true,
@@ -259,7 +259,7 @@ async function main() {
       type: 'CONTRACT',
       featured: false,
       tags: ['Next.js', 'TypeScript', 'Tailwind'],
-      companyName: 'Beleqet Talent Network',
+      companyName: 'Yene Sira Talent Network',
       description:
         'Build responsive, accessible interfaces in Next.js and TypeScript, collaborating with designers on a component-driven design system.',
     },

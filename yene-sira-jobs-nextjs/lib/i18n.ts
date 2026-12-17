@@ -15,7 +15,7 @@ export function useTranslation() {
   const [locale, setLocale] = useState<Locale>('en');
 
   useEffect(() => {
-    const saved = localStorage.getItem('beleqet_locale') as Locale;
+    const saved = localStorage.getItem('yene_sira_locale') as Locale;
     if (saved === 'en' || saved === 'am') {
       setLocale(saved);
     }
@@ -29,7 +29,7 @@ export function useTranslation() {
    */
   const changeLanguage = (newLocale: Locale): void => {
     setLocale(newLocale);
-    localStorage.setItem('beleqet_locale', newLocale);
+    localStorage.setItem('yene_sira_locale', newLocale);
   };
 
   const dictionary: Dictionary = locale === 'en' ? en : am;

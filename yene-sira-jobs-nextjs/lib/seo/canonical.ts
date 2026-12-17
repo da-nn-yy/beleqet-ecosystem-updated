@@ -16,10 +16,10 @@ import { getSeoConfig } from "./config";
  *
  * @example
  * buildCanonical("/jobs/abc-123")
- * // → "https://beleqet.com/jobs/abc-123"
+ * // → "https://yenesira.com/jobs/abc-123"
  *
  * buildCanonical("/about", "am")
- * // → "https://beleqet.com/about?lang=am"
+ * // → "https://yenesira.com/about?lang=am"
  */
 export function buildCanonical(path: string, locale?: string): string {
   const { siteUrl, defaultLocale } = getSeoConfig();

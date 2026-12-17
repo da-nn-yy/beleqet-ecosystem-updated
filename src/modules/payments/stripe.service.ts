@@ -1,7 +1,7 @@
 /**
  * @module StripeService
  * @description
- * Stripe integration service for the Beleqet Global Payment Gateway
+ * Stripe integration service for the Yene Sira Global Payment Gateway
  * (Task ID: Global-Payments-001).
  *
  * Capabilities:
@@ -87,9 +87,9 @@ export class StripeService {
       apiVersion: '2024-06-20',
       typescript: true,
       appInfo: {
-        name: 'Beleqet Platform',
+        name: 'Yene Sira Platform',
         version: '1.0.0',
-        url: 'https://beleqet.com',
+        url: 'https://yenesira.com',
       },
     });
   }
@@ -115,7 +115,7 @@ export class StripeService {
     const sanitisedMetadata = this.sanitiseMetadata({
       ...dto.metadata,
       userId: dto.userId,         // UUID reference — not PII
-      beleqet_version: '1.0',
+      yene_sira_version: '1.0',
     });
 
     this.logger.log(

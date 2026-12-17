@@ -29,15 +29,15 @@ export class TelegramService implements OnModuleInit, OnModuleDestroy {
     this.bot.command('start', async (ctx) => {
       const telegramId = String(ctx.from.id);
       await ctx.reply(
-        `Welcome to Beleqet! Your Telegram ID is: ${telegramId}.\n\n` +
-        `To receive instant notifications for your gigs, please copy this ID and save it in your Beleqet Profile Settings.`
+        `Welcome to Yene Sira! Your Telegram ID is: ${telegramId}.\n\n` +
+        `To receive instant notifications for your gigs, please copy this ID and save it in your Yene Sira Profile Settings.`
       );
       this.logger.log(`Telegram /start triggered by ${telegramId}`);
     });
 
     // Handle generic text
     this.bot.on('text', (ctx) => {
-      ctx.reply('I am an automated notification bot for Beleqet. Please use the main website to interact with gigs!');
+      ctx.reply('I am an automated notification bot for Yene Sira. Please use the main website to interact with gigs!');
     });
 
     try {

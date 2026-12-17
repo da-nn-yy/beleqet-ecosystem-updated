@@ -72,7 +72,7 @@ export class StripeController {
   @ApiOperation({
     summary: 'Create a Stripe Payment Intent',
     description: `
-Creates a Stripe PaymentIntent for a Beleqet user.
+Creates a Stripe PaymentIntent for a Yene Sira user.
 Returns a \`clientSecret\` which must be passed to \`Stripe.js\` on the frontend
 to complete the payment flow.
 

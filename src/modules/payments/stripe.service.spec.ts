@@ -225,11 +225,11 @@ describe('StripeService', () => {
         amount:      2000,
         currency:    'USD',
         userId:      'user-uuid-002',
-        description: 'Beleqet job escrow',
+        description: 'Yene Sira job escrow',
       });
 
       expect(stripe.paymentIntents.create).toHaveBeenCalledWith(
-        expect.objectContaining({ description: 'Beleqet job escrow' }),
+        expect.objectContaining({ description: 'Yene Sira job escrow' }),
       );
     });
 

@@ -42,7 +42,7 @@ export default function LoginPage() {
           <div className="login-logo-icon">
             <ShieldCheck size={32} />
           </div>
-          <h1>Beleqet Admin</h1>
+          <h1>Yene Sira Admin</h1>
           <p>Sign in to the control panel</p>
         </div>
 
@@ -58,7 +58,7 @@ export default function LoginPage() {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="admin@beleqet.com"
+              placeholder="admin@yenesira.com"
               required
             />
           </div>

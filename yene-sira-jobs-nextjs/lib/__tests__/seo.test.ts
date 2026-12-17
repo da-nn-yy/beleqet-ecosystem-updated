@@ -26,14 +26,14 @@ import {
 } from "@/lib/seo/generate-metadata";
 
 beforeEach(() => {
-  process.env.NEXT_PUBLIC_SITE_URL = "https://beleqet.com";
-  process.env.NEXT_PUBLIC_API_URL = "https://api.beleqet.com/api/v1";
+  process.env.NEXT_PUBLIC_SITE_URL = "https://yenesira.com";
+  process.env.NEXT_PUBLIC_API_URL = "https://api.yenesira.com/api/v1";
 });
 
 describe("getSeoConfig()", () => {
   it("returns the configured site URL", () => {
     const cfg = getSeoConfig();
-    expect(cfg.siteUrl).toBe("https://beleqet.com");
+    expect(cfg.siteUrl).toBe("https://yenesira.com");
   });
 
   it("strips trailing slashes from siteUrl", () => {
@@ -66,72 +66,72 @@ describe("getSeoConfig()", () => {
 
 describe("buildCanonical()", () => {
   it("builds a canonical URL for a root path", () => {
-    expect(buildCanonical("/")).toBe("https://beleqet.com/");
+    expect(buildCanonical("/")).toBe("https://yenesira.com/");
   });
 
   it("builds a canonical URL for a nested path", () => {
     expect(buildCanonical("/jobs/abc-123")).toBe(
-      "https://beleqet.com/jobs/abc-123",
+      "https://yenesira.com/jobs/abc-123",
     );
   });
 
   it("strips trailing slashes from the input path", () => {
-    expect(buildCanonical("/about/")).toBe("https://beleqet.com/about");
+    expect(buildCanonical("/about/")).toBe("https://yenesira.com/about");
   });
 
   it("appends lang query for non-default locales", () => {
     expect(buildCanonical("/about", "am")).toBe(
-      "https://beleqet.com/about?lang=am",
+      "https://yenesira.com/about?lang=am",
     );
   });
 
   it("does not append lang for the default locale (en)", () => {
-    expect(buildCanonical("/about", "en")).toBe("https://beleqet.com/about");
+    expect(buildCanonical("/about", "en")).toBe("https://yenesira.com/about");
   });
 });
 
 describe("stripTrackingParams()", () => {
   it("removes utm_source from the URL", () => {
-    const result = stripTrackingParams("https://beleqet.com/jobs?utm_source=twitter");
+    const result = stripTrackingParams("https://yenesira.com/jobs?utm_source=twitter");
     expect(result.search).not.toContain("utm_source");
-    expect(result.href).toBe("https://beleqet.com/jobs");
+    expect(result.href).toBe("https://yenesira.com/jobs");
   });
 
   it("removes all utm_* parameters", () => {
-    const url = "https://beleqet.com/jobs?utm_source=x&utm_medium=social&utm_campaign=spring&utm_term=dev&utm_content=card";
+    const url = "https://yenesira.com/jobs?utm_source=x&utm_medium=social&utm_campaign=spring&utm_term=dev&utm_content=card";
     const result = stripTrackingParams(url);
     expect(result.search).toBe("");
   });
 
   it("removes fbclid and gclid", () => {
-    const url = "https://beleqet.com/jobs?fbclid=abc123&gclid=def456";
+    const url = "https://yenesira.com/jobs?fbclid=abc123&gclid=def456";
     const result = stripTrackingParams(url);
     expect(result.search).toBe("");
   });
 
   it("removes ref and source params", () => {
-    const url = "https://beleqet.com/jobs?ref=newsletter&source=email";
+    const url = "https://yenesira.com/jobs?ref=newsletter&source=email";
     const result = stripTrackingParams(url);
     expect(result.search).toBe("");
   });
 
   it("preserves non-tracking query parameters", () => {
-    const url = "https://beleqet.com/jobs?q=engineer&page=2";
+    const url = "https://yenesira.com/jobs?q=engineer&page=2";
     const result = stripTrackingParams(url);
     expect(result.searchParams.get("q")).toBe("engineer");
     expect(result.searchParams.get("page")).toBe("2");
   });
 
   it("accepts a URL object and returns a URL object", () => {
-    const input = new URL("https://beleqet.com/jobs?utm_source=twitter&q=dev");
+    const input = new URL("https://yenesira.com/jobs?utm_source=twitter&q=dev");
     const result = stripTrackingParams(input);
     expect(result).toBeInstanceOf(URL);
-    expect(result.href).toBe("https://beleqet.com/jobs?q=dev");
+    expect(result.href).toBe("https://yenesira.com/jobs?q=dev");
   });
 
   it("works on URLs with no query string", () => {
-    const result = stripTrackingParams("https://beleqet.com/about");
-    expect(result.href).toBe("https://beleqet.com/about");
+    const result = stripTrackingParams("https://yenesira.com/about");
+    expect(result.href).toBe("https://yenesira.com/about");
   });
 });
 
@@ -202,7 +202,7 @@ describe("createMetadata()", () => {
     expect(meta.title).toBe("Test Page | Yene Sira");
     expect(meta.description).toBe("A test description.");
     expect(meta.metadataBase).toBeDefined();
-    expect(meta.alternates?.canonical).toBe("https://beleqet.com/test");
+    expect(meta.alternates?.canonical).toBe("https://yenesira.com/test");
   });
 
   it("sets index/follow for public routes by default", () => {
@@ -237,7 +237,7 @@ describe("createMetadata()", () => {
     expect(og?.type).toBe("website");
     expect(og?.title).toBe("OG Test");
     expect(og?.description).toBe("OG desc");
-    expect(og?.url).toBe("https://beleqet.com/og-test");
+    expect(og?.url).toBe("https://yenesira.com/og-test");
   });
 
   it("includes Twitter card fields", () => {
@@ -263,7 +263,7 @@ describe("createMetadata()", () => {
 
     const images = meta.openGraph?.images as Array<{ url: string }> | undefined;
     expect(images).toHaveLength(1);
-    expect(images![0].url).toBe("https://beleqet.com/custom-og.png");
+    expect(images![0].url).toBe("https://yenesira.com/custom-og.png");
   });
 
   it("passes through absolute OG image URLs unchanged", () => {
@@ -288,7 +288,7 @@ describe("createMetadata()", () => {
 
     const images = meta.openGraph?.images as Array<{ url: string }> | undefined;
     expect(images).toHaveLength(1);
-    expect(images![0].url).toBe("https://beleqet.com/og-default.png");
+    expect(images![0].url).toBe("https://yenesira.com/og-default.png");
   });
 });
 
@@ -439,7 +439,7 @@ describe("OrganizationSchema data contract", () => {
   it("has customer support contactType", () => {
     // The OrganizationSchema outputs this shape via config
     const cfg = getSeoConfig();
-    expect(cfg.organization.email).toBe("support@beleqet.com");
+    expect(cfg.organization.email).toBe("support@yenesira.com");
   });
 });
 
@@ -450,11 +450,11 @@ describe("BreadcrumbSchema data contract", () => {
     const relativeHref = "/jobs/job-123";
     const absoluteUrl = `${base}${relativeHref}`;
 
-    expect(absoluteUrl).toBe("https://beleqet.com/jobs/job-123");
+    expect(absoluteUrl).toBe("https://yenesira.com/jobs/job-123");
   });
 
   it("passes absolute href through unchanged", () => {
-    const base = "https://beleqet.com";
+    const base = "https://yenesira.com";
     const absoluteHref = "https://other.com/page";
     const url = absoluteHref.startsWith("http")
       ? absoluteHref

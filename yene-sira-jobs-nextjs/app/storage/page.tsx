@@ -45,7 +45,7 @@ export default function StorageDashboard(): React.ReactElement {
   
   // Auth state
   const [token, setToken] = useState<string | null>(null);
-  const [email, setEmail] = useState<string>('admin@beleqet.com');
+  const [email, setEmail] = useState<string>('admin@yenesira.com');
   const [password, setPassword] = useState<string>('SecurePass123!');
   const [isLoggingIn, setIsLoggingIn] = useState<boolean>(false);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -70,7 +70,7 @@ export default function StorageDashboard(): React.ReactElement {
 
   // Load token on mount
   useEffect(() => {
-    const savedToken = localStorage.getItem('beleqet_token');
+    const savedToken = localStorage.getItem('yene_sira_token');
     if (savedToken) {
       setToken(savedToken);
     }
@@ -111,7 +111,7 @@ export default function StorageDashboard(): React.ReactElement {
 
       const data = (await response.json()) as { accessToken: string };
       setToken(data.accessToken);
-      localStorage.setItem('beleqet_token', data.accessToken);
+      localStorage.setItem('yene_sira_token', data.accessToken);
     } catch (err) {
       setAuthError((err as Error).message);
     } finally {
@@ -124,7 +124,7 @@ export default function StorageDashboard(): React.ReactElement {
    */
   const handleLogout = (): void => {
     setToken(null);
-    localStorage.removeItem('beleqet_token');
+    localStorage.removeItem('yene_sira_token');
     setFiles([]);
     setActiveFileUrls({});
   };
@@ -457,7 +457,7 @@ export default function StorageDashboard(): React.ReactElement {
             <div className="bg-[#0b1710] border border-[#143022] rounded-2xl px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
               <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
                 <span className="w-2.5 h-2.5 bg-[#22c55e] rounded-full animate-ping"></span>
-                <span>{t('storage.activeSession')} <strong>admin@beleqet.com</strong></span>
+                <span>{t('storage.activeSession')} <strong>admin@yenesira.com</strong></span>
               </div>
               <button 
                 onClick={handleLogout}

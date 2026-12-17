@@ -60,11 +60,11 @@ export class CreatePaymentIntentDto {
   currency: string;
 
   /**
-   * Beleqet user UUID — used to associate the payment with an account.
+   * Yene Sira user UUID — used to associate the payment with an account.
    * Must match the authenticated session user.
    */
   @ApiProperty({
-    description: 'UUID of the Beleqet user initiating the payment',
+    description: 'UUID of the Yene Sira user initiating the payment',
     example: '550e8400-e29b-41d4-a716-446655440000',
   })
   @IsUUID()

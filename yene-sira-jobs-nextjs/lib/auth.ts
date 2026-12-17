@@ -35,9 +35,9 @@ export type LoginInput = {
   password: string;
 };
 
-const TOKEN_KEY = "beleqet_token";
-const REFRESH_KEY = "beleqet_refresh";
-const USER_KEY = "beleqet_user";
+const TOKEN_KEY = "yene_sira_token";
+const REFRESH_KEY = "yene_sira_refresh";
+const USER_KEY = "yene_sira_user";
 
 export function getToken(): string | null {
   if (typeof window === "undefined") return null;

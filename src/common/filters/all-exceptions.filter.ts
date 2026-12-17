@@ -1,7 +1,7 @@
 /**
  * @file all-exceptions.filter.ts
  * @description
- * Enhanced global exception filter for the Beleqet platform.
+ * Enhanced global exception filter for the Yene Sira platform.
  *
  * Features:
  *  ✓ Catches ALL exceptions (HTTP, Prisma, unexpected JS errors)

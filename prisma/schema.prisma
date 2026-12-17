@@ -707,7 +707,7 @@ enum ReferralStatus {
 // ─────────────────────────────────────────────────────────────────────────────
 //
 // Stores every payment transaction (Stripe or PayPal) initiated via the
-// Beleqet platform.
+// Yene Sira platform.
 //
 // GDPR notes:
 //  - No raw PII stored here (no card numbers, email, name).
@@ -718,7 +718,7 @@ enum ReferralStatus {
 // (cents/fils/pence) for Stripe; stored as-is for PayPal (decimal × 100).
 model Payment {
   id                 String          @id @default(uuid())
-  /// UUID of the Beleqet user who initiated this payment
+  /// UUID of the Yene Sira user who initiated this payment
   userId             String
   /// Payment provider: STRIPE or PAYPAL
   provider           PaymentProvider

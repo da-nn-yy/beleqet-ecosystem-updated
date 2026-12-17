@@ -3,12 +3,12 @@ version: '3.8'
 services:
   db:
     image: postgres:15-alpine
-    container_name: beleqet-postgres
+    container_name: yene-sira-postgres
     restart: always
     environment:
-      POSTGRES_USER: beleqet_user
+      POSTGRES_USER: yene_sira_user
       POSTGRES_PASSWORD: your_password
-      POSTGRES_DB: beleqet_db
+      POSTGRES_DB: yene_sira_db
     ports:
       - "5432:5432"
     volumes:
@@ -16,7 +16,7 @@ services:
 
   redis:
     image: redis:7-alpine
-    container_name: beleqet-redis
+    container_name: yene-sira-redis
     restart: always
     ports:
       - "6379:6379"
@@ -27,7 +27,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: beleqet-backend
+    container_name: yene-sira-backend
     restart: unless-stopped
     ports:
       - "4000:4000"
@@ -35,7 +35,7 @@ services:
       - NODE_ENV=development
       - PORT=4000
       - FRONTEND_URL=http://localhost:3000
-      - DATABASE_URL=postgresql://beleqet_user:your_password@db:5432/beleqet_db
+      - DATABASE_URL=postgresql://yene_sira_user:your_password@db:5432/yene_sira_db
       - REDIS_HOST=redis
       - REDIS_PORT=6379
       - REDIS_PASSWORD=
@@ -48,7 +48,7 @@ services:
       - OPENAI_API_KEY=dummy_key_for_testing
       - TOTP_ENCRYPTION_KEY=abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789
       - TOTP_TEMP_SECRET=docker_totp_temp_secret_please_change_in_production
-      - TOTP_ISSUER=Beleqet
+      - TOTP_ISSUER=Yene Sira
       - PAYPAL_CLIENT_ID=dummy
       - PAYPAL_CLIENT_SECRET=dummy
       - STRIPE_SECRET_KEY=dummy
@@ -63,7 +63,7 @@ services:
       dockerfile: Dockerfile
       args:
         - NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
-    container_name: beleqet-frontend
+    container_name: yene-sira-frontend
     restart: unless-stopped
     ports:
       - "3000:3000"
@@ -74,11 +74,11 @@ services:
 
   jobs-frontend:
     build:
-      context: ./beleqet-jobs-nextjs
+      context: ./yene-sira-jobs-nextjs
       dockerfile: Dockerfile
       args:
         - NEXT_PUBLIC_API_URL=http://localhost:4000/api/v1
-    container_name: beleqet-jobs-frontend
+    container_name: yene-sira-jobs-frontend
     restart: unless-stopped
     ports:
       - "3001:3001"

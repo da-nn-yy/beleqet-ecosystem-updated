@@ -27,6 +27,6 @@
 "exclude": [
     "node_modules",
     "dist",
-    "beleqet-jobs-nextjs"
+    "yene-sira-jobs-nextjs"
   ]
 }

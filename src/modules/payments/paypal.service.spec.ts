@@ -70,7 +70,7 @@ function makePaypalBillingAgreement(id = 'I-TEST-001') {
   return {
     id,
     state: 'Pending',
-    name:  'Beleqet Subscription',
+    name:  'Yene Sira Subscription',
     links: [
       { rel: 'approval_url', href: `https://sandbox.paypal.com/agreements/approvalSession/${id}` },
     ],
@@ -107,8 +107,8 @@ function buildMockConfig(extra: Record<string, string> = {}) {
     PAYPAL_CLIENT_SECRET:  'paypal_client_secret_mock',
     PAYPAL_MODE:           'sandbox',
     PAYPAL_WEBHOOK_ID:     '',
-    PAYPAL_RETURN_URL:     'https://beleqet.com/payment/success',
-    PAYPAL_CANCEL_URL:     'https://beleqet.com/payment/cancel',
+    PAYPAL_RETURN_URL:     'https://yenesira.com/payment/success',
+    PAYPAL_CANCEL_URL:     'https://yenesira.com/payment/cancel',
     ...extra,
   };
   return {
@@ -257,7 +257,7 @@ describe('PaypalService', () => {
 
       await service.createOrder({ amount: 10, currency: 'USD', userId: 'u' });
 
-      expect(capturedData.redirect_urls.return_url).toBe('https://beleqet.com/payment/success');
+      expect(capturedData.redirect_urls.return_url).toBe('https://yenesira.com/payment/success');
     });
 
     it('delegates to createSubscription when subscriptionPlanId is provided', async () => {
@@ -388,11 +388,11 @@ describe('PaypalService', () => {
         amount:             9.99,
         currency:           'USD',
         userId:             'user-sub-001',
-        subscriptionPlanId: 'plan-beleqet-premium',
+        subscriptionPlanId: 'plan-yene-sira-premium',
       });
 
       expect(result.id).toBe('I-TEST-001');
-      expect(result.planId).toBe('plan-beleqet-premium');
+      expect(result.planId).toBe('plan-yene-sira-premium');
       expect(result.approvalUrl).toContain('approvalSession');
       expect(result).toHaveProperty('createdAt');
     });
@@ -406,7 +406,7 @@ describe('PaypalService', () => {
         amount:             9.99,
         currency:           'USD',
         userId:             'user-sub-001',
-        subscriptionPlanId: 'plan-beleqet-premium',
+        subscriptionPlanId: 'plan-yene-sira-premium',
       });
 
       expect(prisma.payment.upsert).toHaveBeenCalledWith(

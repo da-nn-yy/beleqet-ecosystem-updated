@@ -223,7 +223,7 @@ export class EscrowProcessor {
     if (user?.telegramId) {
       await this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_TELEGRAM, {
         telegramId: user.telegramId,
-        message: `💰 *ETB ${amount.toLocaleString()} is now available in your Beleqet wallet!*\n\nYour 3-day hold has cleared. Withdraw at: ${this.config.get('FRONTEND_URL')}/freelance/wallet`,
+        message: `💰 *ETB ${amount.toLocaleString()} is now available in your Yene Sira wallet!*\n\nYour 3-day hold has cleared. Withdraw at: ${this.config.get('FRONTEND_URL')}/freelance/wallet`,
       });
     }
 

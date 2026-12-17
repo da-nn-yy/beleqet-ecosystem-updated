@@ -54,7 +54,7 @@ describe('AnomalySensor Integration (e2e)', () => {
   });
 
   it('should successfully receive auth.login.failed event and detect brute-force', async () => {
-    const testEmail = 'integration_test@beleqet.com';
+    const testEmail = 'integration_test@yenesira.com';
 
     // Fire 6 failed logins rapidly
     for (let i = 0; i < 6; i++) {
@@ -82,7 +82,7 @@ describe('AnomalySensor Integration (e2e)', () => {
   });
 
   it('should clear failure counter on auth.login.success and prevent false positives', async () => {
-    const email = 'false_positive_test@beleqet.com';
+    const email = 'false_positive_test@yenesira.com';
 
     // Reset mock call counts
     (prismaService.eventLog.create as jest.Mock).mockClear();

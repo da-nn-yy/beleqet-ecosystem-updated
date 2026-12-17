@@ -26,7 +26,7 @@ export class CreateApplicationDto {
   @IsObject()
   screeningAnswers?: Record<string, any>;
 
-  @ApiProperty({ required: false, example: 'https://github.com/beleqet' })
+  @ApiProperty({ required: false, example: 'https://github.com/yenesira' })
   @IsOptional()
   @IsUrl()
   portfolioUrl?: string;

@@ -93,7 +93,7 @@ export class NotificationsProcessor {
       await this.transporter.sendMail({
         from:
           this.config.get<string>('SMTP_FROM') ??
-          this.config.get<string>('EMAIL_FROM', 'Beleqet <noreply@beleqet.com>'),
+          this.config.get<string>('EMAIL_FROM', 'Yene Sira <noreply@yenesira.com>'),
         to,
         subject,
         html,

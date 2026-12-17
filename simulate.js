@@ -2,7 +2,7 @@ const payload = {
   "event": "charge.success",
   "first_name": "Test",
   "last_name": "User",
-  "email": "test@beleqet.com",
+  "email": "test@yenesira.com",
   "mobile": null,
   "currency": "ETB",
   "amount": "100.00",
@@ -15,7 +15,7 @@ const payload = {
   "tx_ref": "test-tx-1782216777015",
   "payment_method": "test",
   "customization": {
-    "title": "Beleqet Test",
+    "title": "Yene Sira Test",
     "description": null,
     "logo": null
   },

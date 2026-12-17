@@ -1,8 +1,8 @@
 {
-  "name": "beleqet-backend",
+  "name": "yene-sira-backend",
   "version": "1.0.0",
-  "description": "Beleqet Hiring Platform — NestJS API",
-  "author": "Beleqet Ecosystem",
+  "description": "Yene Sira Hiring Platform — NestJS API",
+  "author": "Yene Sira Ecosystem",
   "private": true,
   "scripts": {
     "build": "nest build",

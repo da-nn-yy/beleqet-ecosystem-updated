@@ -63,7 +63,7 @@ export class AuthService {
       .then((email) =>
         this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
           to: user.email,
-          subject: `Welcome to Beleqet, ${user.firstName}!`,
+          subject: `Welcome to Yene Sira, ${user.firstName}!`,
           ...email,
         })
       )
@@ -119,7 +119,7 @@ export class AuthService {
         .then((email) =>
           this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
             to: user.email,
-            subject: 'New login detected on your Beleqet account',
+            subject: 'New login detected on your Yene Sira account',
             ...email,
           })
         )
@@ -133,7 +133,7 @@ export class AuthService {
       .then((email) =>
         this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
           to: user.email,
-          subject: 'New login detected on your Beleqet account',
+          subject: 'New login detected on your Yene Sira account',
           ...email,
         })
       )
@@ -166,7 +166,7 @@ export class AuthService {
         .then((email) =>
           this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
             to: user.email,
-            subject: 'You have logged out from Beleqet',
+            subject: 'You have logged out from Yene Sira',
             ...email,
           })
         )
@@ -195,7 +195,7 @@ export class AuthService {
 
     await this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
       to: user.email,
-      subject: 'Verify your Beleqet Account',
+      subject: 'Verify your Yene Sira Account',
       ...email,
     });
   }
@@ -234,7 +234,7 @@ export class AuthService {
 
     await this.notificationsQueue.add(NOTIFICATION_JOBS.SEND_EMAIL, {
       to: user.email,
-      subject: 'Reset your Beleqet Password',
+      subject: 'Reset your Yene Sira Password',
       ...emailContent,
     });
 

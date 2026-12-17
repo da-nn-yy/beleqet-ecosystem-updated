@@ -89,9 +89,9 @@ async function bootstrap() {
   // ── Swagger (enabled by default; set SWAGGER_ENABLED=false to disable) ─────
   if (configService.get<string>('SWAGGER_ENABLED', 'true') !== 'false') {
     const swaggerConfig = new DocumentBuilder()
-      .setTitle('Beleqet API')
+      .setTitle('Yene Sira API')
       .setDescription(
-        'Beleqet Hiring Platform — Jobs Board, Freelance Marketplace, BeleqetSafe Escrow',
+        'Yene Sira Hiring Platform — Jobs Board, Freelance Marketplace, YeneSiraSafe Escrow',
       )
       .setVersion('1.0')
       .addBearerAuth()
@@ -100,7 +100,7 @@ async function bootstrap() {
       .addTag('jobs', 'Job listings & search')
       .addTag('applications', 'Job applications & workflow')
       .addTag('freelance', 'Freelance gigs, bids & contracts')
-      .addTag('escrow', 'BeleqetSafe escrow & payments')
+      .addTag('escrow', 'YeneSiraSafe escrow & payments')
       .addTag('wallet', 'Freelancer wallet & withdrawals')
       .addTag('notifications', 'Notification management')
       .addTag('analytics', 'Platform analytics')
@@ -116,7 +116,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
 
   await app.listen(port);
-  logger.log(`🚀 Beleqet API running on http://localhost:${port}/api/v1`);
+  logger.log(`🚀 Yene Sira API running on http://localhost:${port}/api/v1`);
   logger.log(`   Environment: ${nodeEnv}`);
 }
 

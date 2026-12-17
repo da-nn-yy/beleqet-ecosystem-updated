@@ -23,7 +23,7 @@ export class UploadsService {
   ) {
     this.bucket =
       this.config.get<string>('R2_BUCKET_NAME') ??
-      this.config.get<string>('AWS_S3_BUCKET', 'beleqet-uploads');
+      this.config.get<string>('AWS_S3_BUCKET', 'yene-sira-uploads');
     this.localStoreDir = path.join(process.cwd(), 'temp-storage');
 
     const region = this.config.get<string>('AWS_REGION', 'us-east-1');

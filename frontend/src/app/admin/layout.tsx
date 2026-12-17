@@ -68,7 +68,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
           <div className="sidebar-logo-icon">
             <ShieldCheck size={20} />
           </div>
-          <span className="sidebar-logo-text">Beleqet</span>
+          <span className="sidebar-logo-text">Yene Sira</span>
         </div>
 
         <nav className="sidebar-nav">

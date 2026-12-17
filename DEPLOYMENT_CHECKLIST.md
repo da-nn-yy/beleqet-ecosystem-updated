@@ -81,7 +81,7 @@ Use AWS Secrets Manager or the platform's secret store — **never commit real v
 ### 4.1 Stripe
 
 - [ ] Stripe Dashboard → Developers → Webhooks → Add endpoint
-  - URL: `https://api.beleqet.com/payments/stripe/webhook`
+  - URL: `https://api.yenesira.com/payments/stripe/webhook`
   - Events to listen: `payment_intent.succeeded`, `payment_intent.payment_failed`, `charge.refunded`
 - [ ] Copy the generated signing secret into `STRIPE_WEBHOOK_SECRET`
 - [ ] Test event delivery from the Stripe dashboard
@@ -89,7 +89,7 @@ Use AWS Secrets Manager or the platform's secret store — **never commit real v
 ### 4.2 PayPal
 
 - [ ] PayPal Developer Dashboard → My Apps → Webhooks → Add webhook
-  - URL: `https://api.beleqet.com/payments/paypal/webhook`
+  - URL: `https://api.yenesira.com/payments/paypal/webhook`
   - Events: `PAYMENT.CAPTURE.COMPLETED`, `PAYMENT.CAPTURE.DENIED`, `BILLING.SUBSCRIPTION.ACTIVATED`, `BILLING.SUBSCRIPTION.CANCELLED`
 - [ ] Copy the Webhook ID into `PAYPAL_WEBHOOK_ID`
 - [ ] Send a test notification from the PayPal dashboard and confirm 200 response
@@ -131,7 +131,7 @@ Run these against the production/staging environment after deployment:
 
 ```bash
 # Create a payment intent (test card)
-curl -X POST https://api.beleqet.com/payments/stripe/intent \
+curl -X POST https://api.yenesira.com/payments/stripe/intent \
   -H "Authorization: Bearer <JWT>" \
   -H "Content-Type: application/json" \
   -d '{"amount": 100, "currency": "USD"}'
@@ -142,7 +142,7 @@ curl -X POST https://api.beleqet.com/payments/stripe/intent \
 
 ```bash
 # Create a PayPal order
-curl -X POST https://api.beleqet.com/payments/paypal/order \
+curl -X POST https://api.yenesira.com/payments/paypal/order \
   -H "Authorization: Bearer <JWT>" \
   -H "Content-Type: application/json" \
   -d '{"amount": 10, "currency": "USD"}'
@@ -153,12 +153,12 @@ curl -X POST https://api.beleqet.com/payments/paypal/order \
 
 ```bash
 # Full report (admin only)
-curl -X GET https://api.beleqet.com/admin/db-index/report \
+curl -X GET https://api.yenesira.com/admin/db-index/report \
   -H "Authorization: Bearer <ADMIN_JWT>"
 # Expected: 200 with { totalIndexes, unusedIndexCount, suggestions, ... }
 
 # EXPLAIN query
-curl -X POST https://api.beleqet.com/admin/db-index/explain \
+curl -X POST https://api.yenesira.com/admin/db-index/explain \
   -H "Authorization: Bearer <ADMIN_JWT>" \
   -H "Content-Type: application/json" \
   -d '{"sql": "SELECT id FROM jobs WHERE status = $1"}'
@@ -169,7 +169,7 @@ curl -X POST https://api.beleqet.com/admin/db-index/explain \
 
 ```bash
 # Verify the /payments/stripe/currencies endpoint lists ETB
-curl https://api.beleqet.com/payments/stripe/currencies \
+curl https://api.yenesira.com/payments/stripe/currencies \
   -H "Authorization: Bearer <JWT>"
 # Expected: 200 with array containing { code: "ETB", ... }
 ```

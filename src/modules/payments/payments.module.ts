@@ -2,7 +2,7 @@
  * @file payments.module.ts
  * @description
  * NestJS module that wires together the Global Payment Gateway
- * (Stripe + PayPal) for the Beleqet platform.
+ * (Stripe + PayPal) for the Yene Sira platform.
  *
  * Registers:
  *  - StripeService        (Global-Payments-001)

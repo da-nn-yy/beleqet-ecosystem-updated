@@ -34,7 +34,7 @@ type EmailContent = {
   footnote?: string;
 };
 
-function BeleqetEmail(props: EmailContent) {
+function YeneSiraEmail(props: EmailContent) {
   return (
     <Html lang="en">
       <Head />
@@ -42,7 +42,7 @@ function BeleqetEmail(props: EmailContent) {
       <Body style={styles.body}>
         <Container style={styles.container}>
           <Section style={styles.header}>
-            <Text style={styles.logo}>BELEQET</Text>
+            <Text style={styles.logo}>YENE SIRA</Text>
             <Text style={styles.tagline}>Work. Talent. Opportunity.</Text>
           </Section>
           <Section style={styles.content}>
@@ -69,17 +69,17 @@ function BeleqetEmail(props: EmailContent) {
           </Section>
           <Section style={styles.footer}>
             <Text style={styles.footerText}>
-              You received this transactional email because you have a Beleqet account or
-              interacted with a job listing on Beleqet.
+              You received this transactional email because you have a Yene Sira account or
+              interacted with a job listing on Yene Sira.
             </Text>
             <Text style={styles.footerText}>
-              <Link href="https://beleqet-interview-task-mu.vercel.app" style={styles.footerLink}>
-                Visit Beleqet
+              <Link href="https://yenesira.com" style={styles.footerLink}>
+                Visit Yene Sira
               </Link>
               {' · '}Addis Ababa, Ethiopia
             </Text>
             <Hr style={styles.hr} />
-            <Text style={styles.copyright}>© {new Date().getFullYear()} Beleqet. All rights reserved.</Text>
+            <Text style={styles.copyright}>© {new Date().getFullYear()} Yene Sira. All rights reserved.</Text>
           </Section>
         </Container>
       </Body>
@@ -88,7 +88,7 @@ function BeleqetEmail(props: EmailContent) {
 }
 
 async function renderTemplate(content: EmailContent) {
-  const html = await render(<BeleqetEmail {...content} />);
+  const html = await render(<YeneSiraEmail {...content} />);
   return { html, text: toPlainText(html) };
 }
 
@@ -101,27 +101,27 @@ export function welcomeEmail(firstName: string, role: string, dashboardUrl: stri
     : 'Browse open positions, save your favourites, and apply with one click.';
 
   return renderTemplate({
-    preview: `Welcome to Beleqet, ${firstName}! Your account is ready.`,
+    preview: `Welcome to Yene Sira, ${firstName}! Your account is ready.`,
     eyebrow: 'Welcome aboard',
     title: `Great to have you, ${firstName}!`,
     greeting: `Hello ${firstName},`,
     paragraphs: [
-      `Your Beleqet account has been created successfully as a ${roleLabel}.`,
+      `Your Yene Sira account has been created successfully as a ${roleLabel}.`,
       roleAction,
       'If you have any questions or need help getting started, our support team is always here for you.',
     ],
     action: { label: 'Go to my dashboard', url: dashboardUrl },
-    footnote: 'You received this email because you created a Beleqet account. Welcome to the platform!',
+    footnote: 'You received this email because you created a Yene Sira account. Welcome to the platform!',
   });
 }
 
 export function verificationEmail(firstName: string, verifyUrl: string) {
   return renderTemplate({
-    preview: 'Verify your email to finish setting up your Beleqet account.',
+    preview: 'Verify your email to finish setting up your Yene Sira account.',
     eyebrow: 'Account verification',
     title: 'Confirm your email address',
     greeting: `Hello ${firstName},`,
-    paragraphs: ['Welcome to Beleqet. Verify your email address to secure your account and access all platform features.'],
+    paragraphs: ['Welcome to Yene Sira. Verify your email address to secure your account and access all platform features.'],
     action: { label: 'Verify email address', url: verifyUrl },
     footnote: 'This verification link expires in 24 hours. If you did not create this account, you can ignore this email.',
   });
@@ -129,11 +129,11 @@ export function verificationEmail(firstName: string, verifyUrl: string) {
 
 export function passwordResetEmail(firstName: string, resetUrl: string) {
   return renderTemplate({
-    preview: 'Use this secure link to reset your Beleqet password.',
+    preview: 'Use this secure link to reset your Yene Sira password.',
     eyebrow: 'Account security',
     title: 'Reset your password',
     greeting: `Hello ${firstName},`,
-    paragraphs: ['We received a request to reset your Beleqet password. Use the secure button below to choose a new password.'],
+    paragraphs: ['We received a request to reset your Yene Sira password. Use the secure button below to choose a new password.'],
     action: { label: 'Reset password', url: resetUrl },
     footnote: 'This link expires in one hour. If you did not request a password reset, no action is required.',
   });
@@ -197,12 +197,12 @@ export function applicationStatusEmail(input: {
 export function loginAlertEmail(firstName: string, deviceDetails?: string) {
   const dateStr = new Date().toLocaleString('en-US', { timeZone: 'Africa/Addis_Ababa' });
   return renderTemplate({
-    preview: 'New login detected on your Beleqet account.',
+    preview: 'New login detected on your Yene Sira account.',
     eyebrow: 'Security Alert',
     title: 'New Login Detected',
     greeting: `Hello ${firstName},`,
     paragraphs: [
-      `We detected a successful sign-in to your Beleqet account on ${dateStr} (East Africa Time).`,
+      `We detected a successful sign-in to your Yene Sira account on ${dateStr} (East Africa Time).`,
       deviceDetails ? `Device / Browser info: ${deviceDetails}` : 'If this was you, no action is required.',
       'If you do not recognize this login, please change your password immediately to protect your account.'
     ],
@@ -212,13 +212,13 @@ export function loginAlertEmail(firstName: string, deviceDetails?: string) {
 
 export function logoutAlertEmail(firstName: string) {
   return renderTemplate({
-    preview: 'You have been successfully logged out from Beleqet.',
+    preview: 'You have been successfully logged out from Yene Sira.',
     eyebrow: 'Account Security',
     title: 'Logged Out Successfully',
     greeting: `Hello ${firstName},`,
     paragraphs: [
-      'You have successfully signed out of your Beleqet session. Your active login token for this device has been invalidated.',
-      'Thank you for using Beleqet to manage your professional path.'
+      'You have successfully signed out of your Yene Sira session. Your active login token for this device has been invalidated.',
+      'Thank you for using Yene Sira to manage your professional path.'
     ],
   });
 }
@@ -240,7 +240,7 @@ export function jobPostConfirmationEmail(firstName: string, jobTitle: string, vi
     title: 'Your Job Listing is Live',
     greeting: `Hello ${firstName},`,
     paragraphs: [
-      `Congratulations! Your new job posting for "${jobTitle}" has been successfully published on Beleqet.`,
+      `Congratulations! Your new job posting for "${jobTitle}" has been successfully published on Yene Sira.`,
       'Job seekers can now view and apply to your vacancy. You will receive email notifications as soon as candidates submit applications.'
     ],
     action: { label: 'View Job Listing', url: viewJobUrl },

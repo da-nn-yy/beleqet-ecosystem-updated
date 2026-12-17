@@ -169,8 +169,8 @@ function buildMockConfig(overrides: Record<string, string> = {}) {
     PAYPAL_CLIENT_SECRET:    'paypal_client_secret_mock',
     PAYPAL_MODE:             'sandbox',
     PAYPAL_WEBHOOK_ID:       '',
-    PAYPAL_RETURN_URL:       'https://beleqet.com/payment/success',
-    PAYPAL_CANCEL_URL:       'https://beleqet.com/payment/cancel',
+    PAYPAL_RETURN_URL:       'https://yenesira.com/payment/success',
+    PAYPAL_CANCEL_URL:       'https://yenesira.com/payment/cancel',
     ...overrides,
   };
   return {

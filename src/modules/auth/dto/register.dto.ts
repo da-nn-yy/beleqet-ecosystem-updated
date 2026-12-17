@@ -10,7 +10,7 @@ export enum UserRole {
 }
 
 export class RegisterDto {
-  @ApiProperty({ example: 'bisrat@beleqet.com' })
+  @ApiProperty({ example: 'bisrat@yenesira.com' })
   @IsEmail()
   email: string;
 
@@ -34,7 +34,7 @@ export class RegisterDto {
 }
 
 export class LoginDto {
-  @ApiProperty({ example: 'bisrat@beleqet.com' })
+  @ApiProperty({ example: 'bisrat@yenesira.com' })
   @IsEmail()
   email: string;
 
@@ -56,7 +56,7 @@ export class VerifyEmailDto {
 }
 
 export class ForgotPasswordDto {
-  @ApiProperty({ example: 'bisrat@beleqet.com' })
+  @ApiProperty({ example: 'bisrat@yenesira.com' })
   @IsEmail()
   email: string;
 }

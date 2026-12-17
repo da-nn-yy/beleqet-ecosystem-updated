@@ -1,5 +1,5 @@
 // =============================================================================
-// Beleqet — BullMQ Queue & Job Type Constants
+// Yene Sira — BullMQ Queue & Job Type Constants
 // All queue names and job types in one place to prevent typos across modules.
 // =============================================================================
 

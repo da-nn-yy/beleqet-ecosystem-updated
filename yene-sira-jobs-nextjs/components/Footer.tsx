@@ -8,7 +8,7 @@ const footerColumns = [
       { label: "Find Jobs", href: "/jobs" },
       { label: "Browse Categories", href: "/jobs" },
       { label: "CV Maker", href: "/cv-maker" },
-      { label: "Telegram Alerts", href: "https://t.me/BeleqetJobs" },
+      { label: "Telegram Alerts", href: "https://t.me/YeneSiraJobs" },
     ],
   },
   {
@@ -24,8 +24,8 @@ const footerColumns = [
     title: "Contact",
     links: [
       { label: "Addis Ababa, Ethiopia", href: "/contact" },
-      { label: "beleqet.com", href: "https://beleqet.com" },
-      { label: "Telegram Channel", href: "https://t.me/BeleqetJobs" },
+      { label: "yenesira.com", href: "https://yenesira.com" },
+      { label: "Telegram Channel", href: "https://t.me/YeneSiraJobs" },
       { label: "Support Center", href: "/contact" },
     ],
   },

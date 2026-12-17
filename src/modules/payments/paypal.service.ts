@@ -1,7 +1,7 @@
 /**
  * @module PaypalService
  * @description
- * PayPal Checkout integration service for the Beleqet Global Digital Wallet
+ * PayPal Checkout integration service for the Yene Sira Global Digital Wallet
  * (Task ID: Global-Payments-002).
  *
  * Capabilities:
@@ -57,8 +57,8 @@ export class PaypalService {
     const mode         = this.config.get<PaypalMode>('PAYPAL_MODE', 'sandbox');
 
     this.webhookId     = this.config.get<string>('PAYPAL_WEBHOOK_ID', '');
-    this.returnUrlBase = this.config.get<string>('PAYPAL_RETURN_URL', 'https://beleqet.com/payment/success');
-    this.cancelUrlBase = this.config.get<string>('PAYPAL_CANCEL_URL', 'https://beleqet.com/payment/cancel');
+    this.returnUrlBase = this.config.get<string>('PAYPAL_RETURN_URL', 'https://yenesira.com/payment/success');
+    this.cancelUrlBase = this.config.get<string>('PAYPAL_CANCEL_URL', 'https://yenesira.com/payment/cancel');
 
     paypal.configure({
       mode,
@@ -111,7 +111,7 @@ export class PaypalService {
             total:    dto.amount.toFixed(2),
             currency: dto.currency.toUpperCase(),
           },
-          description: dto.description ?? 'Beleqet Platform Payment',
+          description: dto.description ?? 'Yene Sira Platform Payment',
           custom:      dto.userId, // GDPR: UUID only, no raw PII
         },
       ],
@@ -220,7 +220,7 @@ export class PaypalService {
    * Create a PayPal recurring billing subscription.
    *
    * Uses the PayPal Billing Agreements API to set up recurring payments
-   * for subscription plans (e.g. Beleqet Premium monthly).
+   * for subscription plans (e.g. Yene Sira Premium monthly).
    *
    * @param dto  CreatePaypalOrderDto with subscriptionPlanId set.
    */
@@ -234,8 +234,8 @@ export class PaypalService {
 
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const billingAgreementAttributes: any = {
-      name:        dto.description ?? 'Beleqet Subscription',
-      description: `Beleqet recurring payment — userId: ${dto.userId}`,
+      name:        dto.description ?? 'Yene Sira Subscription',
+      description: `Yene Sira recurring payment — userId: ${dto.userId}`,
       start_date:  new Date(Date.now() + 60_000).toISOString(), // starts in 1 min
       plan: {
         id: dto.subscriptionPlanId,

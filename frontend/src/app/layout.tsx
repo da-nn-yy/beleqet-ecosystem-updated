@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
-  title: 'Beleqet Admin — Dashboard',
-  description: 'Admin control panel for the Beleqet Global Freelance Ecosystem',
+  title: 'Yene Sira Admin — Dashboard',
+  description: 'Admin control panel for the Yene Sira Global Freelance Ecosystem',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

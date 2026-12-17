@@ -1,7 +1,7 @@
 /**
  * @module DbIndexMasterService
  * @description
- * Query-performance monitoring service for the Beleqet PostgreSQL database.
+ * Query-performance monitoring service for the Yene Sira PostgreSQL database.
  *
  * Capabilities:
  *  - Run arbitrary SQL through `EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON)` via

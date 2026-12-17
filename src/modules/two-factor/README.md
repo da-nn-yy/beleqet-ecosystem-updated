@@ -2,7 +2,7 @@
 
 ## Overview
 
-This module implements Time-based One-Time Password (TOTP) two-factor authentication per RFC 6238 for the Beleqet platform. It provides:
+This module implements Time-based One-Time Password (TOTP) two-factor authentication per RFC 6238 for the Yene Sira platform. It provides:
 
 - TOTP enrollment with authenticator app (Google Authenticator, Authy, etc.)
 - Login flow with 2FA challenge
@@ -19,8 +19,8 @@ This module implements Time-based One-Time Password (TOTP) two-factor authentica
 # 64 hex characters (32 bytes for AES-256). Generate with: openssl rand -hex 32
 TOTP_ENCRYPTION_KEY=<64 hex chars>
 
-# Display name shown in authenticator app. Defaults to "Beleqet"
-TOTP_ISSUER=Beleqet
+# Display name shown in authenticator app. Defaults to "Yene Sira"
+TOTP_ISSUER=Yene Sira
 
 # Separate signing key for 2FA temp/challenge tokens (REQUIRED — must differ from JWT_ACCESS_SECRET)
 # Generate with: openssl rand -hex 64

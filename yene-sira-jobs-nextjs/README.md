@@ -1,8 +1,8 @@
-# Beleqet Jobs — Next.js Frontend
+# Yene Sira — Next.js Frontend
 
-Next.js 14 (App Router) frontend for the Beleqet Jobs platform, built from the
+Next.js 14 (App Router) frontend for the Yene Sira platform, built from the
 design system in `Beleqet_Design_Process_Pro.pdf` (colors, typography, layout) and the live
-beleqet.com/vacancy reference.
+yenesira.com/vacancy reference.
 
 ## Getting started
 
@@ -13,7 +13,7 @@ npm run dev
 
 Open http://localhost:3000.
 
-Live deployment: https://beleqet-interview-task-mu.vercel.app
+Live deployment: https://yenesira.com
 
 ## Stack
 

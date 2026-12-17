@@ -81,7 +81,7 @@ export default function ContactPage() {
               title="Visit"
               text="Addis Ababa, Ethiopia"
             />
-            <ContactItem icon={Mail} title="Email" text="support@beleqet.com" />
+            <ContactItem icon={Mail} title="Email" text="support@yenesira.com" />
             <ContactItem
               icon={Clock3}
               title="Response time"

@@ -36,7 +36,7 @@ export class TwoFactorService {
     private readonly encryption: EncryptionService,
     private readonly backupCode: BackupCodeService,
   ) {
-    this.issuer = config.get<string>('TOTP_ISSUER', 'Beleqet');
+    this.issuer = config.get<string>('TOTP_ISSUER', 'Yene Sira');
     const ts = config.get<string>('TOTP_TEMP_SECRET');
     if (!ts) {
       throw new Error(
