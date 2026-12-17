@@ -6,7 +6,7 @@ export const metadata = registerPageMetadata();
 
 export default function RegisterPage() {
   return (
-    <AuthShell title="Create your account" subtitle="Join Beleqet Jobs in less than a minute.">
+    <AuthShell title="Create your account" subtitle="Join Yene Sira in less than a minute.">
       <RegisterForm />
     </AuthShell>
   );

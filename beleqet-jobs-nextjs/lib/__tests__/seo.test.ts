@@ -194,12 +194,12 @@ describe("route-registry", () => {
 describe("createMetadata()", () => {
   it("returns a Metadata object with required fields", () => {
     const meta = createMetadata({
-      title: "Test Page | Beleqet Jobs",
+      title: "Test Page | Yene Sira",
       description: "A test description.",
       path: "/test",
     });
 
-    expect(meta.title).toBe("Test Page | Beleqet Jobs");
+    expect(meta.title).toBe("Test Page | Yene Sira");
     expect(meta.description).toBe("A test description.");
     expect(meta.metadataBase).toBeDefined();
     expect(meta.alternates?.canonical).toBe("https://beleqet.com/test");
@@ -295,7 +295,7 @@ describe("createMetadata()", () => {
 describe("per-page metadata factories", () => {
   it("homePageMetadata() returns correct values", () => {
     const meta = homePageMetadata();
-    expect(meta.title).toContain("Beleqet Jobs");
+    expect(meta.title).toContain("Yene Sira");
     expect(meta.alternates?.canonical).toContain("/");
   });
 
@@ -410,7 +410,7 @@ describe("WebSiteSchema data contract", () => {
 
   it("uses siteName from config", () => {
     const cfg = getSeoConfig();
-    expect(cfg.siteName).toBe("Beleqet Jobs");
+    expect(cfg.siteName).toBe("Yene Sira");
   });
 
   it("includes query-input required name", () => {

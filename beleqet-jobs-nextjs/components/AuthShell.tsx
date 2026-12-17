@@ -38,7 +38,7 @@ export default function AuthShell({
               Find your next opportunity, faster.
             </h2>
             <p className="mt-4 text-white/70 max-w-sm text-sm leading-relaxed">
-              Join thousands of job seekers and employers across Ethiopia on the Beleqet Vacancy Platform.
+              Join thousands of job seekers and employers across Ethiopia on the Yene Sira.
             </p>
             <ul className="mt-8 space-y-3">
               {highlights.map(({ icon: Icon, text }) => (
@@ -51,7 +51,7 @@ export default function AuthShell({
               ))}
             </ul>
           </div>
-          <p className="text-xs text-white/50">© {new Date().getFullYear()} Beleqet Jobs. All rights reserved.</p>
+          <p className="text-xs text-white/50">© {new Date().getFullYear()} Yene Sira. All rights reserved.</p>
         </div>
       </div>
 

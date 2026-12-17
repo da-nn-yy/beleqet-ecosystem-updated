@@ -6,7 +6,7 @@ export const metadata = loginPageMetadata();
 
 export default function LoginPage() {
   return (
-    <AuthShell title="Welcome back" subtitle="Sign in to continue to your Beleqet account.">
+    <AuthShell title="Welcome back" subtitle="Sign in to continue to your Yene Sira account.">
       <LoginForm />
     </AuthShell>
   );

@@ -271,7 +271,7 @@ export default function PostJobPage() {
           </h1>
           <p className="mt-5 max-w-xl text-sm leading-6 text-white/60">
             Create a complete listing. Published jobs are saved directly to
-            Beleqet and become searchable immediately.
+            Yene Sira and become searchable immediately.
           </p>
         </div>
       </section>

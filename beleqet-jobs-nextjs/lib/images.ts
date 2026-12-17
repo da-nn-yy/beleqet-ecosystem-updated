@@ -16,7 +16,7 @@ export const siteImages = {
   },
   aboutTeam: {
     src: "/mock/about-team.svg",
-    alt: "The Beleqet team",
+    alt: "The Yene Sira team",
   },
   aboutOffice: {
     src: "/mock/about-office.svg",

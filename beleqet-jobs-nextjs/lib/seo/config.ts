@@ -49,16 +49,16 @@ export function getSeoConfig(): SeoConfig {
 
   return {
     siteUrl,
-    siteName: "Beleqet Jobs",
+    siteName: "Yene Sira",
     defaultDescription:
-      "Search verified jobs from trusted employers across Ethiopia. Discover thousands of job opportunities, get instant alerts on Telegram, and apply faster with Beleqet Vacancy Platform.",
+      "Search verified jobs from trusted employers across Ethiopia. Discover thousands of job opportunities, get instant alerts on Telegram, and apply faster with Yene Sira.",
     defaultOgImage: "/og-default.png",
     twitterHandle: "@BeleqetJobs",
     defaultLocale: "en",
     supportedLocales: ["en"],
     themeColor: "#006633",
     organization: {
-      name: "Beleqet",
+      name: "Yene Sira",
       logo: `${siteUrl}/logo.png`,
       url: siteUrl,
       email: "support@beleqet.com",

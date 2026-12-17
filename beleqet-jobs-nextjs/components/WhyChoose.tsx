@@ -43,7 +43,7 @@ export default function WhyChoose() {
             More progress.
           </h2>
           <p className="mt-5 max-w-sm text-sm leading-6 text-muted">
-            Beleqet removes the noise between discovering an opportunity and
+            Yene Sira removes the noise between discovering an opportunity and
             making your move.
           </p>
           <Link

@@ -7,7 +7,7 @@ type Message = { role: "user" | "assistant"; content: string };
 
 const GREETING: Message = {
   role: "assistant",
-  content: "Hi 👋 I’m the Beleqet Assistant. How can I help you today?",
+  content: "Hi 👋 I’m the Yene Sira Assistant. How can I help you today?",
 };
 
 const SUGGESTIONS = ["How do I apply for a job?", "How do I post a vacancy?", "Find remote jobs"];
@@ -206,7 +206,7 @@ export default function ChatWidget() {
               <Sparkles className="h-5 w-5" />
             </span>
             <div className="leading-tight">
-              <p className="text-sm font-semibold">Beleqet Assistant</p>
+              <p className="text-sm font-semibold">Yene Sira Assistant</p>
               <p className="flex items-center gap-1.5 text-[11px] text-white/80">
                 <span className="inline-block h-1.5 w-1.5 rounded-full bg-success" /> Online now
               </p>

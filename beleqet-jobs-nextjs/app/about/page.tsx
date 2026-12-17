@@ -25,7 +25,7 @@ const values = [
   {
     icon: Globe2,
     title: "Built for local reality",
-    text: "Beleqet is designed around Ethiopia\u2019s talent, employers, mobile habits, and growing digital economy.",
+    text: "Yene Sira is designed around Ethiopia\u2019s talent, employers, mobile habits, and growing digital economy.",
   },
   {
     icon: HeartHandshake,
@@ -51,7 +51,7 @@ export default function AboutPage() {
             deserves better access.
           </h1>
           <p className="mt-8 max-w-2xl text-base leading-7 text-white/60">
-            Beleqet connects ambitious people with credible employers through
+            Yene Sira connects ambitious people with credible employers through
             one focused career marketplace—making discovery, application, and
             hiring simpler for everyone.
           </p>
@@ -74,7 +74,7 @@ export default function AboutPage() {
             role.
           </p>
           <p>
-            Beleqet brings job discovery, candidate profiles, CV tools,
+            Yene Sira brings job discovery, candidate profiles, CV tools,
             applications, employer publishing, and timely alerts into a single
             platform. The goal is practical: reduce friction and help the right
             people find each other.
@@ -163,7 +163,7 @@ export default function AboutPage() {
               Make your next move.
             </h2>
             <p className="mt-2 text-sm text-primary/65">
-              Explore verified roles or join Beleqet to build your career
+              Explore verified roles or join Yene Sira to build your career
               profile.
             </p>
           </div>

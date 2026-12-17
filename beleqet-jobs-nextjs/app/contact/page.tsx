@@ -57,7 +57,7 @@ export default function ContactPage() {
       <section className="bg-primary py-16 text-white lg:py-20">
         <div className="container-page">
           <p className="mb-3 text-xs font-extrabold uppercase tracking-[.2em] text-[#d8ff3e]">
-            Contact Beleqet
+            Contact Yene Sira
           </p>
           <h1 className="max-w-3xl text-[clamp(2.8rem,7vw,6rem)] font-black leading-[.9] tracking-[-.06em]">
             Let’s solve it
@@ -92,7 +92,7 @@ export default function ContactPage() {
             <MessageSquareText className="h-6 w-6" />
             <p className="mt-5 text-lg font-black">Include useful details</p>
             <p className="mt-2 text-sm leading-6 text-primary/65">
-              For listing or account issues, include the email used on Beleqet
+              For listing or account issues, include the email used on Yene Sira
               and any relevant job reference. Never send passwords.
             </p>
           </div>

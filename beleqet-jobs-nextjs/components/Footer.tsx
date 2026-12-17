@@ -43,10 +43,10 @@ export default function Footer() {
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#d8ff3e] text-primary">
               <BriefcaseBusiness className="h-5 w-5" />
             </span>
-            Beleqet<span className="text-[#d8ff3e]">.</span>
+            Yene Sira<span className="text-[#d8ff3e]">.</span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-white/55">
-            Beleqet helps job seekers discover opportunities and employers
+            Yene Sira helps job seekers discover opportunities and employers
             connect with the right talent across Ethiopia.
           </p>
         </div>
@@ -84,7 +84,7 @@ export default function Footer() {
       <div className="border-t border-white/10">
         <div className="container-page flex flex-col items-center justify-between gap-2 py-6 text-xs text-white/40 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} Beleqet Vacancy Platform. All rights
+            © {new Date().getFullYear()} Yene Sira. All rights
             reserved.
           </p>
           <p>Addis Ababa · Built for Ethiopian talent.</p>

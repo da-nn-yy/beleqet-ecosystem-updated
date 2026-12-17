@@ -38,13 +38,13 @@ export default function Header() {
         <Link
           href="/"
           className="group flex items-center gap-2.5 shrink-0"
-          aria-label="Beleqet Jobs home"
+          aria-label="Yene Sira home"
         >
           <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] bg-primary text-[#d8ff3e] shadow-sm transition-transform group-hover:-rotate-3">
             <BriefcaseBusiness className="h-5 w-5" />
           </span>
           <span className="text-[19px] font-extrabold tracking-[-0.04em] text-primary">
-            Beleqet<span className="text-brandGreen">.</span>
+            Yene Sira<span className="text-brandGreen">.</span>
           </span>
         </Link>
 
