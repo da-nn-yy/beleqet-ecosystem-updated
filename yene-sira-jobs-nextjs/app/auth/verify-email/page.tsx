@@ -50,7 +50,7 @@ export default function VerifyEmailPage() {
 
   return (
     <AuthShell title="Email verification" subtitle="Secure your Yene Sira account.">
-      <div className="flex flex-col items-center gap-4 text-center" role="status" aria-live="polite">
+      <div className="flex flex-col items-start gap-4" role="status" aria-live="polite">
         <span className={cn("inline-flex h-16 w-16 items-center justify-center rounded-full", ring)}>
           <Icon className={cn("h-7 w-7", state === "loading" && "animate-spin")} />
         </span>

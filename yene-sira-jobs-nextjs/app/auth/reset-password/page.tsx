@@ -54,7 +54,7 @@ export default function ResetPasswordPage() {
   if (success) {
     return (
       <AuthShell title="Password updated" subtitle="You can now sign in with your new password.">
-        <div className="flex flex-col items-center gap-5 text-center">
+        <div className="flex flex-col items-start gap-5">
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-lime text-primary">
             <CheckCircle2 className="h-7 w-7" />
           </span>

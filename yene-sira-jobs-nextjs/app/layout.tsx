@@ -4,6 +4,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { AuthProvider } from "@/components/AuthProvider";
 import ChatWidget from "@/components/ChatWidget";
+import SiteChrome from "@/components/SiteChrome";
 import { WebSiteSchema } from "@/lib/seo/schemas";
 import { getSeoConfig } from "@/lib/seo/config";
 import { homePageMetadata } from "@/lib/seo/generate-metadata";
@@ -26,10 +27,14 @@ export default function RootLayout({
       <body className="font-sans antialiased">
         <AuthProvider>
           <WebSiteSchema />
-          <Header />
+          <SiteChrome>
+            <Header />
+          </SiteChrome>
           <main>{children}</main>
-          <Footer />
-          <ChatWidget />
+          <SiteChrome>
+            <Footer />
+            <ChatWidget />
+          </SiteChrome>
         </AuthProvider>
       </body>
     </html>

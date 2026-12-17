@@ -53,7 +53,7 @@ export default function ForgotPasswordPage() {
         subtitle="If an account exists for that email, a reset link is on its way."
         footer={backLink}
       >
-        <div className="flex flex-col items-center gap-4 text-center">
+        <div className="flex flex-col items-start gap-4">
           <span className="inline-flex h-16 w-16 items-center justify-center rounded-full bg-lime text-primary">
             <MailCheck className="h-7 w-7" />
           </span>

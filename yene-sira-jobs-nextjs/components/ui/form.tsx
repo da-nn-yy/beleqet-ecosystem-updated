@@ -42,7 +42,7 @@ export function TextField({
         </label>
         {labelAction}
       </div>
-      <div className="flex items-center gap-2.5 rounded-xl border border-primary/10 bg-white px-3.5 transition focus-within:border-brandGreen focus-within:ring-4 focus-within:ring-brandGreen/10">
+      <div className="flex items-center gap-2.5 rounded-xl border border-primary/10 bg-sand/60 px-3.5 transition hover:border-primary/20 focus-within:border-brandGreen focus-within:bg-white focus-within:ring-4 focus-within:ring-brandGreen/10">
         {Icon && <Icon className="h-4 w-4 shrink-0 text-muted" aria-hidden />}
         <input
           id={id}

@@ -96,13 +96,13 @@ export default function RegisterForm() {
                   "flex flex-col items-start gap-2 rounded-2xl border p-3 text-left transition",
                   active
                     ? "border-primary bg-primary text-white shadow-lg shadow-primary/15"
-                    : "border-primary/10 bg-white text-ink hover:border-primary/30",
+                    : "border-primary/10 bg-sand/60 text-ink hover:border-primary/30",
                 )}
               >
                 <span
                   className={cn(
                     "inline-flex h-8 w-8 items-center justify-center rounded-full",
-                    active ? "bg-lime text-primary" : "bg-sand text-brandGreen",
+                    active ? "bg-lime text-primary" : "bg-white text-brandGreen",
                   )}
                 >
                   <Icon className="h-4 w-4" />
@@ -161,7 +161,7 @@ export default function RegisterForm() {
         Create account
       </SubmitButton>
 
-      <p className="text-center text-xs leading-5 text-muted">
+      <p className="text-xs leading-5 text-muted">
         By creating an account you agree to use Yene Sira respectfully and to
         provide accurate information.
       </p>
