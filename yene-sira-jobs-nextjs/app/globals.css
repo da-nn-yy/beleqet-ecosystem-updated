@@ -11,6 +11,12 @@ body {
   color: #1e293b;
 }
 
+/* Hide Edge's built-in password reveal; our fields have their own toggle */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
 ::selection {
   background: #d8ff3e;
   color: #041603;
@@ -75,8 +81,41 @@ body {
   }
 }
 
+@layer base {
+  :focus-visible {
+    @apply outline-none ring-2 ring-brandGreen/40 ring-offset-2 ring-offset-cream;
+  }
+}
+
 @layer components {
   .control {
-    @apply rounded-xl border border-primary/10 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-brandGreen;
+    @apply rounded-xl border border-primary/10 bg-white px-3.5 py-3 text-sm outline-none transition focus:border-brandGreen focus:ring-4 focus:ring-brandGreen/10;
+  }
+  .card {
+    @apply rounded-[24px] border border-primary/10 bg-white;
+  }
+  .eyebrow {
+    @apply text-xs font-extrabold uppercase tracking-[.2em] text-brandGreen;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.4s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
   }
 }

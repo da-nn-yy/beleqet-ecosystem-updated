@@ -1,17 +1,31 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { User, Mail, Lock, Loader2, Eye, EyeOff } from "lucide-react";
+import {
+  Briefcase,
+  Building2,
+  Laptop,
+  Lock,
+  Mail,
+  User,
+  type LucideIcon,
+} from "lucide-react";
 import { z } from "zod";
 import { registerUser, type RegisterInput } from "@/lib/auth";
 import { useAuth } from "@/components/AuthProvider";
+import { Alert, PasswordField, SubmitButton, TextField } from "@/components/ui/form";
+import { cn } from "@/lib/utils";
 
-const roles: { value: RegisterInput["role"]; label: string }[] = [
-  { value: "JOB_SEEKER", label: "Job Seeker" },
-  { value: "EMPLOYER", label: "Employer" },
-  { value: "FREELANCER", label: "Freelancer" },
+const roles: {
+  value: RegisterInput["role"];
+  label: string;
+  hint: string;
+  icon: LucideIcon;
+}[] = [
+  { value: "JOB_SEEKER", label: "Job seeker", hint: "Find a job", icon: Briefcase },
+  { value: "EMPLOYER", label: "Employer", hint: "Hire talent", icon: Building2 },
+  { value: "FREELANCER", label: "Freelancer", hint: "Win projects", icon: Laptop },
 ];
 
 const schema = z.object({
@@ -32,7 +46,6 @@ export default function RegisterForm() {
     password: "",
     role: "JOB_SEEKER",
   });
-  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -64,111 +77,93 @@ export default function RegisterForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="space-y-4">
-      {error && (
-        <div className="rounded-lg border border-redAccent/30 bg-redAccent/10 text-redAccent text-sm px-4 py-3">
-          {error}
-        </div>
-      )}
+    <form onSubmit={onSubmit} className="space-y-5" noValidate>
+      {error && <Alert tone="error">{error}</Alert>}
 
-      <div className="grid grid-cols-2 gap-3">
-        <div>
-          <label className="block text-sm font-medium text-ink mb-1.5">First name</label>
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5 focus-within:border-brandGreen">
-            <User className="h-4 w-4 text-muted shrink-0" />
-            <input
-              value={form.firstName}
-              onChange={(e) => setForm({ ...form, firstName: e.target.value })}
-              placeholder="Henok"
-              className="w-full text-sm text-ink placeholder:text-muted outline-none"
-            />
-          </div>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold text-ink">I want to</legend>
+        <div className="grid grid-cols-3 gap-2" role="radiogroup">
+          {roles.map(({ value, label, hint, icon: Icon }) => {
+            const active = form.role === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                role="radio"
+                aria-checked={active}
+                onClick={() => setForm({ ...form, role: value })}
+                className={cn(
+                  "flex flex-col items-start gap-2 rounded-2xl border p-3 text-left transition",
+                  active
+                    ? "border-primary bg-primary text-white shadow-lg shadow-primary/15"
+                    : "border-primary/10 bg-white text-ink hover:border-primary/30",
+                )}
+              >
+                <span
+                  className={cn(
+                    "inline-flex h-8 w-8 items-center justify-center rounded-full",
+                    active ? "bg-lime text-primary" : "bg-sand text-brandGreen",
+                  )}
+                >
+                  <Icon className="h-4 w-4" />
+                </span>
+                <span>
+                  <span className="block text-[13px] font-bold leading-tight">{label}</span>
+                  <span className={cn("block text-[11px]", active ? "text-white/60" : "text-muted")}>
+                    {hint}
+                  </span>
+                </span>
+              </button>
+            );
+          })}
         </div>
-        <div>
-          <label className="block text-sm font-medium text-ink mb-1.5">Last name</label>
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5 focus-within:border-brandGreen">
-            <input
-              value={form.lastName}
-              onChange={(e) => setForm({ ...form, lastName: e.target.value })}
-              placeholder="Mekonnen"
-              className="w-full text-sm text-ink placeholder:text-muted outline-none"
-            />
-          </div>
-        </div>
+      </fieldset>
+
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <TextField
+          label="First name"
+          icon={User}
+          autoComplete="given-name"
+          value={form.firstName}
+          onChange={(e) => setForm({ ...form, firstName: e.target.value })}
+          placeholder="Henok"
+        />
+        <TextField
+          label="Last name"
+          autoComplete="family-name"
+          value={form.lastName}
+          onChange={(e) => setForm({ ...form, lastName: e.target.value })}
+          placeholder="Mekonnen"
+        />
       </div>
 
-      <div>
-        <label className="block text-sm font-medium text-ink mb-1.5">Email</label>
-        <div className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5 focus-within:border-brandGreen">
-          <Mail className="h-4 w-4 text-muted shrink-0" />
-          <input
-            type="email"
-            autoComplete="email"
-            value={form.email}
-            onChange={(e) => setForm({ ...form, email: e.target.value })}
-            placeholder="you@example.com"
-            className="w-full text-sm text-ink placeholder:text-muted outline-none"
-          />
-        </div>
-      </div>
+      <TextField
+        label="Email"
+        icon={Mail}
+        type="email"
+        autoComplete="email"
+        value={form.email}
+        onChange={(e) => setForm({ ...form, email: e.target.value })}
+        placeholder="you@example.com"
+      />
 
-      <div>
-        <label className="block text-sm font-medium text-ink mb-1.5">Password</label>
-        <div className="flex items-center gap-2 rounded-xl border border-border bg-white px-3 py-2.5 focus-within:border-brandGreen">
-          <Lock className="h-4 w-4 text-muted shrink-0" />
-          <input
-            type={showPassword ? "text" : "password"}
-            autoComplete="new-password"
-            value={form.password}
-            onChange={(e) => setForm({ ...form, password: e.target.value })}
-            placeholder="At least 8 characters"
-            className="w-full text-sm text-ink placeholder:text-muted outline-none"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPassword((v) => !v)}
-            aria-label={showPassword ? "Hide password" : "Show password"}
-            className="text-muted hover:text-ink transition-colors"
-          >
-            {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-          </button>
-        </div>
-      </div>
+      <PasswordField
+        label="Password"
+        icon={Lock}
+        autoComplete="new-password"
+        value={form.password}
+        onChange={(e) => setForm({ ...form, password: e.target.value })}
+        placeholder="At least 8 characters"
+        showStrength
+      />
 
-      <div>
-        <label className="block text-sm font-medium text-ink mb-1.5">I am a</label>
-        <div className="grid grid-cols-3 gap-2">
-          {roles.map((r) => (
-            <button
-              key={r.value}
-              type="button"
-              onClick={() => setForm({ ...form, role: r.value })}
-              className={`rounded-xl border px-3 py-2.5 text-sm font-medium transition-colors ${
-                form.role === r.value
-                  ? "border-brandGreen bg-brandGreen/10 text-brandGreen"
-                  : "border-border bg-white text-muted hover:border-brandGreen"
-              }`}
-            >
-              {r.label}
-            </button>
-          ))}
-        </div>
-      </div>
+      <SubmitButton loading={loading} loadingText="Creating account…">
+        Create account
+      </SubmitButton>
 
-      <button
-        type="submit"
-        disabled={loading}
-        className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-brandGreen text-white text-sm font-semibold py-3 hover:bg-darkGreen transition-colors disabled:opacity-60"
-      >
-        {loading && <Loader2 className="h-4 w-4 animate-spin" />}
-        {loading ? "Creating account…" : "Create Account"}
-      </button>
-
-      <p className="text-sm text-muted text-center">
-        Already have an account?{" "}
-        <Link href="/login" className="font-semibold text-brandGreen hover:underline">
-          Sign in
-        </Link>
+      <p className="text-center text-xs leading-5 text-muted">
+        By creating an account you agree to use Yene Sira respectfully and to
+        provide accurate information.
       </p>
     </form>
   );

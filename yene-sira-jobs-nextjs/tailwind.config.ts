@@ -21,6 +21,10 @@ const config: Config = {
         muted: "#64748B",
         border: "#E2E8F0",
         ink: "#1E293B",
+        lime: "#D8FF3E",
+        cream: "#FFFDF8",
+        sand: "#F7F5EF",
+        peach: "#FFBC80",
       },
       fontFamily: {
         sans: ["var(--font-inter)", "system-ui", "sans-serif"],

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, BriefcaseBusiness } from "lucide-react";
+import { ArrowUpRight, BriefcaseBusiness, Send } from "lucide-react";
 
 const footerColumns = [
   {
@@ -40,20 +40,30 @@ export default function Footer() {
             href="/"
             className="flex items-center gap-2.5 text-xl font-extrabold tracking-tight"
           >
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] bg-[#d8ff3e] text-primary">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] bg-lime text-primary">
               <BriefcaseBusiness className="h-5 w-5" />
             </span>
-            Yene Sira<span className="text-[#d8ff3e]">.</span>
+            <span>
+              Yene Sira<span className="text-lime">.</span>
+            </span>
           </Link>
           <p className="mt-5 max-w-xs text-sm leading-6 text-white/55">
             Yene Sira helps job seekers discover opportunities and employers
             connect with the right talent across Ethiopia.
           </p>
+          <a
+            href="https://t.me/YeneSiraJobs"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-sm font-bold text-primary transition hover:bg-white"
+          >
+            <Send className="h-4 w-4" /> Get job alerts on Telegram
+          </a>
         </div>
 
         {footerColumns.map((col) => (
           <div key={col.title}>
-            <h4 className="mb-5 text-xs font-extrabold uppercase tracking-[.16em] text-[#d8ff3e]">
+            <h4 className="mb-5 text-xs font-extrabold uppercase tracking-[.16em] text-lime">
               {col.title}
             </h4>
             <ul className="space-y-2.5">

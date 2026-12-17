@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { BriefcaseBusiness, Menu, X } from "lucide-react";
 import HeaderAuth from "@/components/HeaderAuth";
@@ -14,6 +14,17 @@ export default function Header() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
   const { user } = useAuth();
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Close the mobile menu after navigating
+  useEffect(() => setOpen(false), [pathname]);
 
   // Context-aware "For employers" link
   const employerHref =
@@ -33,7 +44,11 @@ export default function Header() {
     href === "/" ? pathname === "/" : pathname.startsWith(href);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-primary/10 bg-[#fffdf8]/90 backdrop-blur-xl">
+    <header
+      className={`sticky top-0 z-50 border-b bg-cream/90 backdrop-blur-xl transition-shadow ${
+        scrolled ? "border-primary/10 shadow-[0_8px_30px_rgba(4,22,3,.06)]" : "border-transparent"
+      }`}
+    >
       <div className="container-page flex h-[72px] items-center justify-between">
         <Link
           href="/"
