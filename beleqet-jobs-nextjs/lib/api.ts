@@ -11,7 +11,10 @@ const rawJobSchema = z.object({
   tags: z.array(z.string()).nullish(),
   createdAt: z.string().nullish(),
   companyName: z.string().nullish(),
-  company: z.object({ name: z.string().nullish() }).nullish(),
+  companyLogo: z.string().nullish(),
+  company: z
+    .object({ name: z.string().nullish(), logoUrl: z.string().nullish() })
+    .nullish(),
   category: z.object({ slug: z.string().nullish(), label: z.string().nullish() }).nullish(),
   categoryId: z.string().nullish(),
 });
@@ -33,6 +36,7 @@ export type Job = {
   id: string;
   title: string;
   company: string;
+  companyLogo?: string;
   location: string;
   type: string;
   category: string;
@@ -78,6 +82,7 @@ function toJob(raw: RawJob): Job {
     id: raw.id,
     title: raw.title,
     company: raw.company?.name ?? raw.companyName ?? "Confidential",
+    companyLogo: raw.company?.logoUrl ?? raw.companyLogo ?? undefined,
     location: raw.location ?? "",
     type: (raw.type && typeLabels[raw.type]) ?? raw.type ?? "",
     category: raw.category?.slug ?? raw.categoryId ?? "",

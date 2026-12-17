@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Laptop,
   Megaphone,
@@ -11,6 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import type { Category } from "@/lib/api";
+import { categoryImage, isSvg } from "@/lib/images";
 
 const iconMap: Record<string, LucideIcon> = {
   laptop: Laptop,
@@ -56,16 +58,27 @@ export default function CategoryGrid({
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
         {categories.map((cat) => {
           const Icon = iconMap[cat.icon] ?? Briefcase;
+          const img = categoryImage(cat.icon);
           return (
             <Link
               key={cat.id}
               href={`/jobs?category=${cat.id}`}
-              className="group flex min-h-40 flex-col justify-between rounded-[22px] border border-primary/10 bg-white p-4 text-left transition-all hover:-translate-y-1 hover:border-primary hover:bg-primary"
+              className="group flex min-h-40 flex-col justify-between gap-4 rounded-[22px] border border-primary/10 bg-white p-3 text-left transition-all hover:-translate-y-1 hover:border-primary hover:bg-primary"
             >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#d8ff3e] text-primary">
-                <Icon className="h-5 w-5" />
-              </span>
-              <div>
+              <div className="relative h-24 overflow-hidden rounded-2xl">
+                <Image
+                  src={img}
+                  alt=""
+                  fill
+                  sizes="(min-width: 1024px) 160px, 45vw"
+                  unoptimized={isSvg(img)}
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute left-2 top-2 inline-flex h-8 w-8 items-center justify-center rounded-full bg-white text-primary shadow">
+                  <Icon className="h-4 w-4" />
+                </span>
+              </div>
+              <div className="px-1 pb-1">
                 <span className="block text-sm font-extrabold text-primary group-hover:text-white">
                   {cat.label}
                 </span>

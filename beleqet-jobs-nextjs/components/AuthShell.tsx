@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ShieldCheck, BellRing, Send } from "lucide-react";
+import { isSvg, siteImages } from "@/lib/images";
 
 const highlights = [
   { icon: ShieldCheck, text: "100% verified job listings" },
@@ -21,8 +22,9 @@ export default function AuthShell({
     <div className="grid lg:grid-cols-2 min-h-[calc(100vh-4rem)]">
       <div className="relative hidden lg:block overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=80"
-          alt="Professionals collaborating in a modern office"
+          src={siteImages.authSide.src}
+          alt={siteImages.authSide.alt}
+          unoptimized={isSvg(siteImages.authSide.src)}
           fill
           priority
           sizes="50vw"

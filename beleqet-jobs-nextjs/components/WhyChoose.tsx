@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { isSvg, siteImages } from "@/lib/images";
 import {
   ArrowUpRight,
   BellRing,
@@ -50,8 +52,18 @@ export default function WhyChoose() {
           >
             Create your profile <ArrowUpRight className="h-4 w-4" />
           </Link>
+          <div className="relative mt-10 hidden aspect-[9/7] max-w-md overflow-hidden rounded-[28px] lg:block">
+            <Image
+              src={siteImages.whyChoose.src}
+              alt={siteImages.whyChoose.alt}
+              fill
+              sizes="448px"
+              unoptimized={isSvg(siteImages.whyChoose.src)}
+              className="object-cover"
+            />
+          </div>
         </div>
-        <div className="divide-y divide-primary/10 border-y border-primary/10">
+        <div className="self-start divide-y divide-primary/10 border-y border-primary/10">
           {features.map((feature) => (
             <div
               key={feature.title}

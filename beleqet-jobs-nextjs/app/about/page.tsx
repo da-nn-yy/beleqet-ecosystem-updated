@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -11,6 +12,7 @@ import {
 } from "lucide-react";
 import { aboutPageMetadata } from "@/lib/seo/generate-metadata";
 import { OrganizationSchema } from "@/lib/seo/schemas";
+import { isSvg, siteImages } from "@/lib/images";
 
 export const metadata = aboutPageMetadata();
 
@@ -78,6 +80,23 @@ export default function AboutPage() {
             people find each other.
           </p>
         </div>
+      </section>
+      <section className="container-page grid gap-4 pb-20 md:grid-cols-3">
+        <AboutImage
+          image={siteImages.aboutTeam}
+          sizes="(min-width: 768px) 66vw, 100vw"
+          className="aspect-[16/9] md:col-span-2 md:row-span-2 md:aspect-auto"
+        />
+        <AboutImage
+          image={siteImages.aboutOffice}
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="aspect-square"
+        />
+        <AboutImage
+          image={siteImages.aboutCommunity}
+          sizes="(min-width: 768px) 33vw, 100vw"
+          className="aspect-square"
+        />
       </section>
       <section className="border-y border-primary/10 bg-white">
         <div className="container-page grid grid-cols-2 md:grid-cols-4">
@@ -164,6 +183,29 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+    </div>
+  );
+}
+
+function AboutImage({
+  image,
+  sizes,
+  className,
+}: {
+  image: { src: string; alt: string };
+  sizes: string;
+  className: string;
+}) {
+  return (
+    <div className={`relative overflow-hidden rounded-[28px] ${className}`}>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        sizes={sizes}
+        unoptimized={isSvg(image.src)}
+        className="object-cover"
+      />
     </div>
   );
 }
