@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { MapPin, Clock, Building2, ArrowLeft } from "lucide-react";
+import { MapPin, Clock, ArrowLeft } from "lucide-react";
 import { fetchJob, fetchJobs, type Job } from "@/lib/api";
 import JobActions from "@/components/JobActions";
+import CompanyLogo from "@/components/CompanyLogo";
 import { jobDetailPageMetadata } from "@/lib/seo/generate-metadata";
 import { JobPostingSchema, BreadcrumbSchema } from "@/lib/seo/schemas";
 
@@ -70,9 +71,11 @@ export default async function JobDetailPage({
         <div>
           <div className="rounded-2xl border border-border bg-white p-7">
             <div className="flex items-start gap-4">
-              <span className="inline-flex h-14 w-14 items-center justify-center rounded-xl bg-pageBg text-muted shrink-0">
-                <Building2 className="h-6 w-6" />
-              </span>
+              <CompanyLogo
+                company={job.company}
+                logoUrl={job.companyLogo}
+                size={56}
+              />
               <div>
                 <h1 className="text-xl sm:text-2xl font-extrabold text-ink leading-snug">
                   {job.title}
@@ -129,14 +132,22 @@ export default async function JobDetailPage({
                   <Link
                     key={r.id}
                     href={`/jobs/${r.id}`}
-                    className="block rounded-lg hover:bg-pageBg p-2 -mx-2 transition-colors"
+                    className="flex items-center gap-3 rounded-lg hover:bg-pageBg p-2 -mx-2 transition-colors"
                   >
-                    <p className="text-sm font-semibold text-ink line-clamp-1">
-                      {r.title}
-                    </p>
-                    <p className="text-xs text-muted mt-0.5">
-                      {r.company} · {r.location}
-                    </p>
+                    <CompanyLogo
+                      company={r.company}
+                      logoUrl={r.companyLogo}
+                      size={36}
+                      className="rounded-lg"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink line-clamp-1">
+                        {r.title}
+                      </p>
+                      <p className="text-xs text-muted mt-0.5">
+                        {r.company} · {r.location}
+                      </p>
+                    </div>
                   </Link>
                 ))}
               </div>

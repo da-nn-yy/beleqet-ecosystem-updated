@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   ArrowRight,
   CheckCircle2,
@@ -12,6 +13,8 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { popularSearches } from "@/lib/mockData";
+import { isSvg, siteImages } from "@/lib/images";
+import CompanyLogo from "@/components/CompanyLogo";
 
 export default function Hero() {
   const router = useRouter();
@@ -98,6 +101,16 @@ export default function Hero() {
 
         <div className="relative mx-auto hidden w-full max-w-[520px] lg:block">
           <div className="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-[#d8ff3e]/60 blur-2xl" />
+          <div className="absolute -left-24 -top-10 h-40 w-52 -rotate-6 overflow-hidden rounded-3xl border-4 border-white shadow-xl">
+            <Image
+              src={siteImages.heroTeam.src}
+              alt={siteImages.heroTeam.alt}
+              fill
+              sizes="208px"
+              unoptimized={isSvg(siteImages.heroTeam.src)}
+              className="object-cover"
+            />
+          </div>
           <div className="relative rotate-2 rounded-[36px] bg-primary p-6 shadow-[0_35px_80px_rgba(4,22,3,.2)]">
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <div>
@@ -117,22 +130,16 @@ export default function Hero() {
                 title="Senior Product Designer"
                 company="Kifiya Financial Technology"
                 meta="Addis Ababa · Hybrid"
-                tone="bg-[#d8ff3e]"
-                initials="KF"
               />
               <Opportunity
                 title="Frontend Engineer"
                 company="PRAGMA Investment"
                 meta="Remote · Full time"
-                tone="bg-[#ffbc80]"
-                initials="PI"
               />
               <Opportunity
                 title="Marketing Lead"
                 company="Dodai Manufacturing"
                 meta="Addis Ababa · Full time"
-                tone="bg-[#b8e5ff]"
-                initials="DM"
               />
             </div>
             <Link
@@ -169,23 +176,15 @@ function Opportunity({
   title,
   company,
   meta,
-  tone,
-  initials,
 }: {
   title: string;
   company: string;
   meta: string;
-  tone: string;
-  initials: string;
 }) {
   return (
     <div className="rounded-[20px] bg-white p-4">
       <div className="flex gap-3">
-        <span
-          className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-xs font-black text-primary ${tone}`}
-        >
-          {initials}
-        </span>
+        <CompanyLogo company={company} />
         <div className="min-w-0">
           <h3 className="truncate text-sm font-extrabold text-primary">
             {title}

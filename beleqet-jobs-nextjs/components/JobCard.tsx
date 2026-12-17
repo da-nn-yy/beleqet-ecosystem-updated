@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { MapPin, Building2 } from "lucide-react";
+import { MapPin } from "lucide-react";
 import type { Job } from "@/lib/api";
 import SaveJobButton from "@/components/SaveJobButton";
+import CompanyLogo from "@/components/CompanyLogo";
 
 export default function JobCard({
   job,
@@ -21,9 +22,7 @@ export default function JobCard({
       }`}
     >
       <div className="flex items-start justify-between">
-        <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#d8ff3e] text-primary">
-          <Building2 className="h-5 w-5" />
-        </span>
+        <CompanyLogo company={job.company} logoUrl={job.companyLogo} />
         <SaveJobButton jobId={job.id} light={isLight} />
       </div>
 
