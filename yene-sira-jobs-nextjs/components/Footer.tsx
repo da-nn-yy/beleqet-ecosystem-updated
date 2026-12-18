@@ -33,7 +33,7 @@ export default function Footer() {
               board and on our Telegram channel as soon as they’re posted.
             </p>
             <a
-              href="https://t.me/YeneSiraJobs"
+              href="https://t.me/g_dnl"
               target="_blank"
               rel="noopener noreferrer"
               className="mt-7 inline-flex items-center gap-2 rounded-xl bg-lime px-5 py-3.5 text-sm font-semibold text-primary transition hover:bg-white"

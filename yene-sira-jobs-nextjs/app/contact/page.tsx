@@ -9,7 +9,7 @@ const API_URL =
 
 const details = [
   { label: "Email", value: "support@yenesira.com", href: "mailto:support@yenesira.com" },
-  { label: "Telegram", value: "t.me/YeneSiraJobs", href: "https://t.me/g_dnl" },
+  { label: "Telegram", value: "t.me/g_dnl", href: "https://t.me/g_dnl" },
   { label: "Based in", value: "Addis Ababa, Ethiopia" },
   { label: "Response time", value: "Within two business days" },
 ];

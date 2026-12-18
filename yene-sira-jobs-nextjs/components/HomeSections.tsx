@@ -51,7 +51,7 @@ export function AlertsBand() {
           leave any time.
         </p>
         <a
-          href="https://t.me/YeneSiraJobs"
+          href="https://t.me/g_dnl"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-9 inline-flex items-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-semibold text-lime transition hover:bg-brandGreen"
