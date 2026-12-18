@@ -123,6 +123,14 @@ export default function Header() {
           <Link href={postHref} className="btn-dark mt-5 w-full">
             {isEmployer ? "Dashboard" : "Post a job"} <ArrowRight className="h-4 w-4" />
           </Link>
+          {!user && (
+            <p className="mt-4 text-center text-sm text-muted">
+              New here?{" "}
+              <Link href="/register" className="font-semibold text-primary underline underline-offset-4">
+                Create an account
+              </Link>
+            </p>
+          )}
         </div>
       )}
     </header>

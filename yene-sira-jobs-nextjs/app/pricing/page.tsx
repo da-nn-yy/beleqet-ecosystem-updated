@@ -1,18 +1,16 @@
-import { Check, Zap, Building2, Rocket, ArrowRight, Star } from "lucide-react";
 import Link from "next/link";
+import { ArrowRight, Check, Plus } from "lucide-react";
 import { pricingPageMetadata } from "@/lib/seo/generate-metadata";
+import { cn } from "@/lib/utils";
 
 export const metadata = pricingPageMetadata();
 
 const plans = [
   {
-    icon: Zap,
     name: "Basic",
-    tagline: "Get started for free",
-    price: null,
     priceLabel: "Free",
     period: "forever",
-    desc: "Perfect for small businesses posting their first job listing.",
+    desc: "For small businesses posting their first job.",
     features: [
       "1 active job listing",
       "30 days visibility",
@@ -23,16 +21,12 @@ const plans = [
     href: "/post-job",
     action: "Post a free job",
     highlight: false,
-    badge: null,
   },
   {
-    icon: Rocket,
     name: "Featured",
-    tagline: "Most popular choice",
-    price: 1500,
     priceLabel: "ETB 1,500",
     period: "per month",
-    desc: "More reach, more applicants. Ideal for growing teams.",
+    desc: "More reach and more applicants for growing teams.",
     features: [
       "Up to 5 active listings",
       "60 days visibility per listing",
@@ -44,16 +38,12 @@ const plans = [
     href: "/contact",
     action: "Get Featured",
     highlight: true,
-    badge: "Most Popular",
   },
   {
-    icon: Building2,
     name: "Enterprise",
-    tagline: "Built for scale",
-    price: null,
     priceLabel: "Custom",
     period: "tailored to you",
-    desc: "High-volume hiring with a dedicated partner by your side.",
+    desc: "High-volume hiring with a dedicated partner.",
     features: [
       "Unlimited job listings",
       "Dedicated account manager",
@@ -65,249 +55,167 @@ const plans = [
     href: "/contact",
     action: "Contact sales",
     highlight: false,
-    badge: null,
   },
 ];
 
 const faqs = [
   {
     q: "Can I upgrade or downgrade my plan?",
-    a: "Yes. You can upgrade anytime and the difference will be prorated. Downgrades take effect at the end of the billing period.",
+    a: "Yes. You can upgrade any time and the difference is prorated. Downgrades take effect at the end of the billing period.",
   },
   {
     q: "How do I pay?",
-    a: "We accept Telebirr, CBE Birr, and bank transfers. Contact our sales team after selecting a plan.",
+    a: "We accept Telebirr, CBE Birr and bank transfers. Contact our team after choosing a plan.",
   },
   {
     q: "Is the free plan really free?",
-    a: "Absolutely. No credit card required. You can post one active job listing at no cost, for as long as you need.",
+    a: "Yes. No card needed. You can keep one active job listing at no cost for as long as you need.",
   },
   {
     q: "What happens when my listing expires?",
-    a: "Your job becomes invisible to job seekers. You can renew it or upgrade to a paid plan to extend visibility.",
+    a: "The job is hidden from job seekers. You can renew it, or upgrade to a paid plan for longer visibility.",
   },
 ];
 
 export default function PricingPage() {
   return (
-    <div className="min-h-screen bg-[#f7f5ef]">
-      {/* Hero */}
-      <section className="bg-primary py-20 text-white">
-        <div className="container-page text-center">
-          <span className="inline-block rounded-full bg-[#d8ff3e]/15 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[.2em] text-[#d8ff3e]">
-            Pricing
-          </span>
-          <h1 className="mt-5 text-4xl font-black leading-tight sm:text-5xl">
-            Simple, transparent pricing
-          </h1>
-          <p className="mx-auto mt-5 max-w-lg text-base text-white/65 leading-relaxed">
-            Pay for reach, not features. Every plan includes access to
-            Ethiopia&apos;s largest verified talent network.
-          </p>
-        </div>
+    <>
+      {/* Intro */}
+      <section className="container-page pb-14 pt-16 text-center lg:pt-24">
+        <p className="eyebrow">Pricing</p>
+        <h1 className="display-xl mx-auto mt-5 max-w-3xl text-[clamp(2.7rem,6vw,5rem)] text-primary">
+          Simple pricing for every team.
+        </h1>
+        <p className="mx-auto mt-6 max-w-xl text-lg leading-8 text-muted">
+          Start free, and pay only when you want more reach. No contracts.
+        </p>
       </section>
 
       {/* Plans */}
-      <section className="container-page py-16">
-        <div className="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-3">
-          {plans.map((plan) => {
-            const Icon = plan.icon;
-            return (
-              <div
-                key={plan.name}
-                className={`relative flex flex-col overflow-hidden rounded-3xl border ${
-                  plan.highlight
-                    ? "border-brandGreen bg-primary text-white shadow-[0_20px_60px_-15px_rgba(0,101,59,0.4)]"
-                    : "border-border bg-white shadow-card"
-                }`}
-              >
-                {plan.badge && (
-                  <div className="absolute right-5 top-5 flex items-center gap-1 rounded-full bg-[#d8ff3e] px-3 py-1 text-[11px] font-extrabold text-primary">
-                    <Star className="h-3 w-3 fill-primary" />
-                    {plan.badge}
-                  </div>
-                )}
-
-                <div className="p-7 pb-6">
-                  <span
-                    className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${
-                      plan.highlight
-                        ? "bg-white/10 text-[#d8ff3e]"
-                        : "bg-brandGreen/10 text-brandGreen"
-                    }`}
-                  >
-                    <Icon className="h-5 w-5" />
+      <section className="container-page pb-24 lg:pb-32">
+        <div className="grid gap-4 md:grid-cols-3">
+          {plans.map((plan) => (
+            <div
+              key={plan.name}
+              className={cn(
+                "relative flex flex-col rounded-2xl border p-7",
+                plan.highlight
+                  ? "border-primary bg-primary text-white"
+                  : "border-border bg-white text-primary",
+              )}
+            >
+              <div className="flex items-center justify-between">
+                <h2 className="font-display text-xl font-semibold">{plan.name}</h2>
+                {plan.highlight && (
+                  <span className="rounded-full bg-lime px-2.5 py-1 font-mono text-[11px] uppercase tracking-wider text-primary">
+                    Most popular
                   </span>
-
-                  <p
-                    className={`mt-4 text-xs font-extrabold uppercase tracking-widest ${
-                      plan.highlight ? "text-[#d8ff3e]" : "text-brandGreen"
-                    }`}
-                  >
-                    {plan.tagline}
-                  </p>
-                  <h2
-                    className={`mt-1 text-xl font-black ${
-                      plan.highlight ? "text-white" : "text-primary"
-                    }`}
-                  >
-                    {plan.name}
-                  </h2>
-
-                  <div className="mt-5 flex items-end gap-1">
-                    <span
-                      className={`text-4xl font-black leading-none ${
-                        plan.highlight ? "text-white" : "text-primary"
-                      }`}
-                    >
-                      {plan.priceLabel}
-                    </span>
-                    {plan.price !== null && (
-                      <span
-                        className={`mb-0.5 text-sm ${
-                          plan.highlight ? "text-white/50" : "text-muted"
-                        }`}
-                      >
-                        /{plan.period}
-                      </span>
-                    )}
-                    {plan.price === null && plan.name !== "Basic" && (
-                      <span
-                        className={`mb-0.5 text-sm ${
-                          plan.highlight ? "text-white/50" : "text-muted"
-                        }`}
-                      >
-                        — {plan.period}
-                      </span>
-                    )}
-                  </div>
-                  <p
-                    className={`mt-3 text-sm leading-relaxed ${
-                      plan.highlight ? "text-white/60" : "text-muted"
-                    }`}
-                  >
-                    {plan.desc}
-                  </p>
-                </div>
-
-                <div
-                  className={`mx-6 border-t ${
-                    plan.highlight ? "border-white/10" : "border-border"
-                  }`}
-                />
-
-                <ul className="flex-1 space-y-3 p-7">
-                  {plan.features.map((f) => (
-                    <li key={f} className="flex items-start gap-2.5 text-sm">
-                      <span
-                        className={`mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                          plan.highlight
-                            ? "bg-white/10 text-[#d8ff3e]"
-                            : "bg-brandGreen/10 text-brandGreen"
-                        }`}
-                      >
-                        <Check className="h-3 w-3" />
-                      </span>
-                      <span
-                        className={plan.highlight ? "text-white/80" : "text-ink/80"}
-                      >
-                        {f}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="p-7 pt-0">
-                  <Link
-                    href={plan.href}
-                    className={`group flex w-full items-center justify-center gap-2 rounded-full py-3 text-sm font-bold transition-all ${
-                      plan.highlight
-                        ? "bg-[#d8ff3e] text-primary hover:bg-[#c8ef2e]"
-                        : "bg-primary text-white hover:bg-brandGreen"
-                    }`}
-                  >
-                    {plan.action}
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </Link>
-                </div>
+                )}
               </div>
-            );
-          })}
-        </div>
-      </section>
+              <p className={cn("mt-2 min-h-[2.5rem] text-sm", plan.highlight ? "text-white/60" : "text-muted")}>
+                {plan.desc}
+              </p>
 
-      {/* Trusted by strip */}
-      <section className="border-y border-border bg-white py-10">
-        <div className="container-page text-center">
-          <p className="text-xs font-extrabold uppercase tracking-widest text-muted">
-            Trusted by leading Ethiopian employers
-          </p>
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-8 text-sm font-extrabold text-primary/40">
-            {[
-              "ethio telecom",
-              "Dashen Bank",
-              "Safaricom Ethiopia",
-              "TakaCash",
-              "Zemen Bank",
-              "BN Star Trading",
-            ].map((name) => (
-              <span key={name}>{name}</span>
-            ))}
-          </div>
+              <div className="mt-8 flex items-baseline gap-2">
+                <span className="display-xl text-[2.8rem]">{plan.priceLabel}</span>
+                <span className={cn("text-sm", plan.highlight ? "text-white/55" : "text-muted")}>
+                  {plan.period}
+                </span>
+              </div>
+
+              <Link
+                href={plan.href}
+                className={cn(
+                  "mt-7 inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold transition",
+                  plan.highlight
+                    ? "bg-lime text-primary hover:bg-white"
+                    : "bg-primary text-white hover:bg-brandGreen",
+                )}
+              >
+                {plan.action} <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <ul
+                className={cn(
+                  "mt-8 space-y-3.5 border-t pt-7 text-[15px]",
+                  plan.highlight ? "border-white/10" : "border-border",
+                )}
+              >
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3">
+                    <Check
+                      className={cn(
+                        "mt-0.5 h-4 w-4 shrink-0",
+                        plan.highlight ? "text-lime" : "text-brandGreen",
+                      )}
+                    />
+                    <span className={plan.highlight ? "text-white/85" : "text-ink/85"}>{f}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
       </section>
 
       {/* FAQ */}
-      <section className="container-page py-16">
-        <div className="mx-auto max-w-2xl">
-          <h2 className="text-center text-2xl font-black text-primary">
-            Frequently asked questions
-          </h2>
-          <div className="mt-8 space-y-4">
+      <section className="bg-white py-24 lg:py-32">
+        <div className="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p className="eyebrow">FAQ</p>
+            <h2 className="display-xl mt-4 text-[clamp(2.2rem,4.4vw,3.6rem)] text-primary">
+              Questions, answered.
+            </h2>
+            <p className="mt-5 text-[15px] leading-7 text-muted">
+              Something else on your mind?{" "}
+              <Link href="/contact" className="font-semibold text-primary underline underline-offset-4">
+                Get in touch
+              </Link>
+              .
+            </p>
+          </div>
+          <div className="border-t border-border">
             {faqs.map((faq) => (
-              <div
-                key={faq.q}
-                className="rounded-2xl border border-border bg-white p-6"
-              >
-                <p className="font-extrabold text-primary">{faq.q}</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">
-                  {faq.a}
-                </p>
-              </div>
+              <details key={faq.q} className="group border-b border-border py-6">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 text-lg font-semibold text-primary [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  <Plus className="h-5 w-5 shrink-0 text-muted transition-transform group-open:rotate-45" />
+                </summary>
+                <p className="mt-3 max-w-xl text-[15px] leading-7 text-muted">{faq.a}</p>
+              </details>
             ))}
           </div>
         </div>
       </section>
 
-      {/* CTA Banner */}
-      <section className="container-page pb-20">
-        <div className="mx-auto max-w-3xl overflow-hidden rounded-3xl bg-primary px-8 py-12 text-center text-white shadow-[0_20px_60px_-15px_rgba(4,22,3,0.4)]">
-          <p className="text-xs font-extrabold uppercase tracking-[.2em] text-[#d8ff3e]">
-            Ready to hire?
-          </p>
-          <h2 className="mt-3 text-3xl font-black">
-            Start reaching candidates today
-          </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm text-white/60 leading-relaxed">
-            No contracts, no commitments. Post your first job free and see the
-            results before committing to a paid plan.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      {/* CTA */}
+      <section className="bg-primary py-24 text-white lg:py-28">
+        <div className="container-page grid items-end gap-10 lg:grid-cols-[1fr_auto]">
+          <div>
+            <p className="eyebrow text-lime">Ready to hire?</p>
+            <h2 className="display-xl mt-4 max-w-3xl text-[clamp(2.4rem,5vw,4rem)]">
+              Post your first job free.
+            </h2>
+            <p className="mt-6 max-w-xl text-lg leading-8 text-white/60">
+              See the applications come in before you decide on a paid plan.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
             <Link
               href="/post-job"
-              className="inline-flex items-center gap-2 rounded-full bg-[#d8ff3e] px-7 py-3 text-sm font-extrabold text-primary hover:bg-[#c8ef2e] transition-colors"
+              className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3.5 text-sm font-semibold text-primary transition hover:bg-white"
             >
               Post a free job <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-7 py-3 text-sm font-bold text-white hover:bg-white/10 transition-colors"
+              className="inline-flex items-center gap-2 rounded-full border border-white/25 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/10"
             >
-              Talk to sales
+              Talk to us
             </Link>
           </div>
         </div>
       </section>
-    </div>
+    </>
   );
 }
