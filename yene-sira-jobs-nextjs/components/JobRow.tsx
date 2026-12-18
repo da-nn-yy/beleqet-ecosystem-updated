@@ -5,7 +5,7 @@ import SaveJobButton from "@/components/SaveJobButton";
 import { cn } from "@/lib/utils";
 
 /** "Oct 5" from an ISO date, or the relative label when there's no date. */
-function shortDate(job: Job): string {
+export function shortDate(job: Job): string {
   if (!job.createdAt) return job.postedAgo;
   const d = new Date(job.createdAt);
   if (Number.isNaN(d.getTime())) return job.postedAgo;

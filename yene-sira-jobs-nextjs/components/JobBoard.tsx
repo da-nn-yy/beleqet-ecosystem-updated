@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { Search, SearchX, X } from "lucide-react";
 import type { Category, Job } from "@/lib/api";
-import JobRow from "@/components/JobRow";
+import JobCard from "@/components/JobCard";
 import { cn } from "@/lib/utils";
 
 const jobTypes = ["Full Time", "Part Time", "Remote", "Hybrid", "Contract"];
@@ -120,9 +120,9 @@ export default function JobBoard({
         </div>
       </div>
 
-      <div className="mt-6 space-y-3">
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.length === 0 ? (
-          <div className="flex flex-col items-center rounded-2xl border border-dashed border-border bg-white px-6 py-16 text-center">
+          <div className="flex flex-col items-center rounded-2xl border border-dashed sm:col-span-2 lg:col-span-3 border-border bg-white px-6 py-16 text-center">
             <SearchX className="h-6 w-6 text-muted" />
             <p className="mt-3 font-display text-lg font-semibold text-primary">
               {jobs.length === 0 ? "No jobs posted yet" : "No jobs match your search"}
@@ -139,7 +139,7 @@ export default function JobBoard({
             )}
           </div>
         ) : (
-          filtered.map((job) => <JobRow key={job.id} job={job} />)
+          filtered.map((job) => <JobCard key={job.id} job={job} />)
         )}
       </div>
     </div>

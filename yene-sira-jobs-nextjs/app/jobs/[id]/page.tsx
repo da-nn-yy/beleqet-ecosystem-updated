@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { fetchCategories, fetchJob, fetchJobs } from "@/lib/api";
 import JobActions from "@/components/JobActions";
 import JobRow from "@/components/JobRow";
+import JobCard from "@/components/JobCard";
 import { jobDetailPageMetadata } from "@/lib/seo/generate-metadata";
 import { JobPostingSchema, BreadcrumbSchema } from "@/lib/seo/schemas";
 
@@ -37,7 +38,7 @@ export default async function JobDetailPage({
 
   const [all, categories] = await Promise.all([fetchJobs(), fetchCategories()]);
   const sameCategory = all.filter((j) => j.category === job.category && j.id !== job.id);
-  const related = (sameCategory.length ? sameCategory : all.filter((j) => j.id !== job.id)).slice(0, 4);
+  const related = (sameCategory.length ? sameCategory : all.filter((j) => j.id !== job.id)).slice(0, 3);
   const categoryLabel = categories.find((c) => c.id === job.category)?.label;
 
   const posted = job.createdAt
@@ -154,9 +155,9 @@ export default async function JobDetailPage({
                 See all jobs <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-            <div className="space-y-3">
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {related.map((r) => (
-                <JobRow key={r.id} job={r} />
+                <JobCard key={r.id} job={r} />
               ))}
             </div>
           </div>

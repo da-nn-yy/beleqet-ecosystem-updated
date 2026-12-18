@@ -18,7 +18,29 @@ export function JobRowSkeleton() {
   );
 }
 
-/** Search bar, pills and a few job rows; place inside a container. */
+export function JobCardSkeleton() {
+  return (
+    <div className="flex flex-col rounded-2xl border border-border bg-white p-5">
+      <div className="flex justify-between">
+        <div className={`h-12 w-12 rounded-xl ${block}`} />
+        <div className={`h-8 w-8 rounded-full ${block}`} />
+      </div>
+      <div className={`mt-5 h-4 w-3/4 ${block}`} />
+      <div className={`mt-2.5 h-3 w-1/2 ${block}`} />
+      <div className={`mt-2 h-3 w-1/3 ${block}`} />
+      <div className="mt-4 flex gap-1.5">
+        <div className={`h-5 w-16 rounded-full ${block}`} />
+        <div className={`h-5 w-14 rounded-full ${block}`} />
+      </div>
+      <div className="mt-5 flex justify-between border-t border-border pt-4">
+        <div className={`h-3 w-20 ${block}`} />
+        <div className={`h-3 w-14 ${block}`} />
+      </div>
+    </div>
+  );
+}
+
+/** Search bar, pills and a grid of job cards; place inside a container. */
 export function JobsListingSkeleton() {
   return (
     <div>
@@ -28,9 +50,9 @@ export function JobsListingSkeleton() {
           <div key={i} className={`h-9 w-24 rounded-full ${block}`} />
         ))}
       </div>
-      <div className="mt-6 space-y-3">
-        {Array.from({ length: 5 }).map((_, i) => (
-          <JobRowSkeleton key={i} />
+      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {Array.from({ length: 6 }).map((_, i) => (
+          <JobCardSkeleton key={i} />
         ))}
       </div>
     </div>
