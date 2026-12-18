@@ -125,14 +125,14 @@ export default function JobActions({ jobId }: { jobId: string }) {
   return (
     <>
       <div className="card p-6">
-        <p className="text-sm font-extrabold text-primary">Interested in this role?</p>
-        <p className="mb-4 mt-1 text-xs leading-5 text-muted">
+        <p className="font-display text-xl font-semibold text-primary">Interested in this role?</p>
+        <p className="mb-5 mt-1.5 text-sm leading-6 text-muted">
           Apply with your CV and a short note. You can track it in My Applications.
         </p>
         <button
           onClick={startApplication}
           disabled={applied || !ready}
-          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-white transition hover:bg-brandGreen disabled:opacity-60"
+          className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-brandGreen disabled:opacity-60"
         >
           {applied ? (
             <CheckCircle2 className="h-4 w-4" />
@@ -143,7 +143,7 @@ export default function JobActions({ jobId }: { jobId: string }) {
         </button>
         <button
           onClick={toggleSaved}
-          className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-primary/15 text-sm font-bold text-primary transition hover:border-primary/40 hover:bg-sand"
+          className="mt-2 inline-flex h-12 w-full items-center justify-center gap-2 rounded-full border border-primary text-sm font-semibold text-primary transition hover:bg-primary hover:text-white"
         >
           <Bookmark
             className={`h-4 w-4 ${saved ? "fill-brandGreen text-brandGreen" : ""}`}

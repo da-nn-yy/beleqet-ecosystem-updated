@@ -60,7 +60,7 @@ export default function ResetPasswordPage() {
           </span>
           <Link
             href="/login"
-            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-bold text-white transition hover:bg-brandGreen"
+            className="inline-flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-brandGreen"
           >
             Sign in
           </Link>

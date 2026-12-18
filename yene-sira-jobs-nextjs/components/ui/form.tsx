@@ -142,7 +142,7 @@ export function SubmitButton({
       type="submit"
       disabled={loading}
       className={cn(
-        "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-bold text-white transition hover:bg-brandGreen disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-brandGreen disabled:cursor-not-allowed disabled:opacity-60",
         className,
       )}
     >

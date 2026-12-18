@@ -3,36 +3,17 @@ import Link from "next/link";
 import {
   ArrowLeft,
   BellRing,
-  BriefcaseBusiness,
   Send,
   ShieldCheck,
 } from "lucide-react";
 import { isSvg, siteImages } from "@/lib/images";
+import { Logo } from "@/components/Header";
 
 const highlights = [
   { icon: ShieldCheck, text: "Every employer and listing is verified" },
   { icon: BellRing, text: "Real-time alerts for roles that fit you" },
   { icon: Send, text: "Instant notifications on Telegram" },
 ];
-
-function Logo({ light = false }: { light?: boolean }) {
-  return (
-    <Link href="/" className="inline-flex items-center gap-2.5" aria-label="Yene Sira home">
-      <span
-        className={`inline-flex h-10 w-10 items-center justify-center rounded-[14px] ${
-          light ? "bg-lime text-primary" : "bg-primary text-lime"
-        }`}
-      >
-        <BriefcaseBusiness className="h-5 w-5" />
-      </span>
-      <span
-        className={`text-[19px] font-extrabold tracking-[-0.04em] ${light ? "text-white" : "text-primary"}`}
-      >
-        Yene Sira<span className={light ? "text-lime" : "text-brandGreen"}>.</span>
-      </span>
-    </Link>
-  );
-}
 
 /**
  * Full-screen layout for login, register and password pages. The site
@@ -63,17 +44,17 @@ export default function AuthShell({
           unoptimized={isSvg(siteImages.authSide.src)}
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/85 via-primary/90 to-primary" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/90 via-primary/95 to-primary" />
         <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[60px] border-lime/10" />
 
         <div className="relative z-10 flex h-full flex-col justify-between gap-12 p-12 text-white xl:p-16">
-          <Logo light />
+          <Logo dark />
 
           <div className="max-w-md">
-            <p className="text-xs font-extrabold uppercase tracking-[.2em] text-lime">
+            <p className="font-mono text-xs uppercase tracking-[.14em] text-lime">
               Ethiopia’s career marketplace
             </p>
-            <h2 className="mt-4 text-[clamp(2.2rem,3.4vw,3.4rem)] font-black leading-[.95] tracking-[-.05em]">
+            <h2 className="mt-4 display-xl text-[clamp(2.4rem,3.6vw,3.6rem)]">
               Find work that
               <br />
               moves you forward.
@@ -120,7 +101,7 @@ export default function AuthShell({
 
         <div className="flex flex-1 items-center py-12">
           <div className="w-full max-w-[420px] animate-fade-up">
-            <h1 className="text-[clamp(2rem,3vw,2.6rem)] font-black leading-[1.05] tracking-[-.04em] text-primary">
+            <h1 className="display-xl text-[clamp(2.2rem,3.2vw,2.9rem)] text-primary">
               {title}
             </h1>
             <p className="mt-3 text-[15px] leading-6 text-muted">{subtitle}</p>

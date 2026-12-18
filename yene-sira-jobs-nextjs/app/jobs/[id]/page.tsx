@@ -1,17 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  ArrowUpRight,
-
-  Briefcase,
-  Clock,
-  MapPin,
-} from "lucide-react";
-import { fetchJob, fetchJobs } from "@/lib/api";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { fetchCategories, fetchJob, fetchJobs } from "@/lib/api";
 import JobActions from "@/components/JobActions";
-import CompanyLogo from "@/components/CompanyLogo";
+import JobRow from "@/components/JobRow";
 import { jobDetailPageMetadata } from "@/lib/seo/generate-metadata";
 import { JobPostingSchema, BreadcrumbSchema } from "@/lib/seo/schemas";
 
@@ -42,19 +35,28 @@ export default async function JobDetailPage({
   const job = await fetchJob(params.id);
   if (!job) notFound();
 
-  const all = await fetchJobs();
-  const related = all
-    .filter((j) => j.category === job.category && j.id !== job.id)
-    .slice(0, 3);
+  const [all, categories] = await Promise.all([fetchJobs(), fetchCategories()]);
+  const sameCategory = all.filter((j) => j.category === job.category && j.id !== job.id);
+  const related = (sameCategory.length ? sameCategory : all.filter((j) => j.id !== job.id)).slice(0, 4);
+  const categoryLabel = categories.find((c) => c.id === job.category)?.label;
+
+  const posted = job.createdAt
+    ? new Date(job.createdAt).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : job.postedAgo;
 
   const facts = [
-    job.location && { icon: MapPin, label: job.location },
-    job.type && { icon: Briefcase, label: job.type },
-    { icon: Clock, label: `Posted ${job.postedAgo.toLowerCase()}` },
-  ].filter(Boolean) as { icon: typeof MapPin; label: string }[];
+    ["Location", job.location],
+    ["Job type", job.type],
+    ["Category", categoryLabel],
+    ["Posted", posted],
+  ].filter(([, v]) => Boolean(v)) as [string, string][];
 
   return (
-    <div className="pb-20">
+    <>
       <JobPostingSchema
         job={{
           id: job.id,
@@ -73,118 +75,93 @@ export default async function JobDetailPage({
         ]}
       />
 
-      {/* Header band */}
-      <section className="hero-grid relative overflow-hidden border-b border-primary/10 bg-cream">
-        <div className="container-page relative py-10 lg:py-14">
-          <Link
-            href="/jobs"
-            className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted transition-colors hover:text-primary"
-          >
-            <ArrowLeft className="h-4 w-4" /> All jobs
-          </Link>
-
-          <div className="mt-6 flex flex-col gap-5 sm:flex-row sm:items-center">
-            <CompanyLogo
-              company={job.company}
-              logoUrl={job.companyLogo}
-              size={72}
-              className="rounded-[20px] shadow-sm"
-            />
-            <div className="min-w-0">
-              <p className="flex items-center gap-1.5 text-sm font-bold text-brandGreen">
-                {job.company}
-              </p>
-              <h1 className="mt-1 text-[clamp(1.8rem,4vw,3rem)] font-black leading-[1.02] tracking-[-.04em] text-primary">
-                {job.title}
-              </h1>
-            </div>
-          </div>
-
-          <ul className="mt-6 flex flex-wrap gap-2">
-            {facts.map(({ icon: Icon, label }) => (
-              <li
-                key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-primary/10 bg-white px-3.5 py-1.5 text-xs font-semibold text-primary"
-              >
-                <Icon className="h-3.5 w-3.5 text-brandGreen" /> {label}
-              </li>
-            ))}
-          </ul>
+      <div className="container-page pb-24 pt-12 lg:pt-16">
+        <Link
+          href="/jobs"
+          className="inline-flex items-center gap-1.5 text-sm text-primary/80 hover:text-primary"
+        >
+          <ArrowLeft className="h-3.5 w-3.5" /> All jobs
+        </Link>
+        <h1 className="display-xl mt-5 text-[clamp(2.4rem,5.4vw,4.2rem)] text-primary">
+          {job.title}
+        </h1>
+        <div className="mt-7">
+          <JobRow job={job} />
         </div>
-      </section>
 
-      <div className="container-page mt-8 grid grid-cols-1 gap-8 lg:grid-cols-[1fr_340px]">
-        <article className="card p-7 sm:p-9">
-          <h2 className="text-lg font-black text-primary">About the role</h2>
-          <div className="mt-4 whitespace-pre-line text-[15px] leading-7 text-ink/80">
-            {job.description || "The employer hasn’t added a description yet."}
-          </div>
-
-          {job.tags && job.tags.length > 0 && (
-            <div className="mt-8 border-t border-primary/10 pt-6">
-              <h3 className="text-sm font-extrabold text-primary">Skills</h3>
-              <div className="mt-3 flex flex-wrap gap-2">
-                {job.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-sand px-3.5 py-1.5 text-xs font-semibold text-primary"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
+        <div className="mt-14 grid gap-12 lg:grid-cols-[1fr_340px]">
+          <article>
+            <div className="whitespace-pre-line text-[16px] leading-8 text-primary/85">
+              {job.description || "The employer hasn’t added a description yet."}
             </div>
-          )}
-        </article>
 
-        <aside className="space-y-5 lg:sticky lg:top-24 lg:self-start">
-          <JobActions jobId={job.id} />
+            {job.tags && job.tags.length > 0 && (
+              <section className="mt-10">
+                <h2 className="text-2xl font-semibold tracking-[-0.02em] text-primary">Skills</h2>
+                <ul className="mt-4 flex flex-wrap gap-2">
+                  {job.tags.map((tag) => (
+                    <li key={tag} className="rounded-full border border-border bg-white px-3.5 py-1.5 text-sm text-primary">
+                      {tag}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
 
-          <div className="card p-6">
-            <div className="flex items-center gap-3">
-              <CompanyLogo company={job.company} logoUrl={job.companyLogo} size={44} />
-              <div className="min-w-0">
-                <p className="truncate text-sm font-extrabold text-primary">{job.company}</p>
-                <p className="text-xs text-muted">Hiring now</p>
-              </div>
-            </div>
-            <Link
-              href={`/jobs?q=${encodeURIComponent(job.company)}`}
-              className="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-brandGreen hover:underline"
-            >
-              More jobs from {job.company} <ArrowUpRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+            <section className="mt-10">
+              <h2 className="text-2xl font-semibold tracking-[-0.02em] text-primary">How to apply</h2>
+              <p className="mt-3 text-[16px] leading-8 text-primary/85">
+                Use the apply button to send your CV and a short note. You can
+                follow your application from My Applications.
+              </p>
+            </section>
+          </article>
 
-          {related.length > 0 && (
+          <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
+            <JobActions jobId={job.id} />
+
             <div className="card p-6">
-              <h3 className="mb-3 text-sm font-extrabold text-primary">Similar jobs</h3>
-              <div className="space-y-1">
-                {related.map((r) => (
-                  <Link
-                    key={r.id}
-                    href={`/jobs/${r.id}`}
-                    className="-mx-2 flex items-center gap-3 rounded-xl p-2 transition-colors hover:bg-sand"
-                  >
-                    <CompanyLogo
-                      company={r.company}
-                      logoUrl={r.companyLogo}
-                      size={36}
-                      className="rounded-lg"
-                    />
-                    <div className="min-w-0">
-                      <p className="line-clamp-1 text-sm font-semibold text-primary">{r.title}</p>
-                      <p className="mt-0.5 truncate text-xs text-muted">
-                        {r.company} · {r.location}
-                      </p>
-                    </div>
-                  </Link>
-                ))}
-              </div>
+              <p className="eyebrow">About the company</p>
+              <p className="mt-3 font-display text-2xl font-semibold text-primary">{job.company}</p>
+              <Link
+                href={`/jobs?q=${encodeURIComponent(job.company)}`}
+                className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary underline underline-offset-4 hover:text-brandGreen"
+              >
+                More jobs from {job.company} <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
             </div>
-          )}
-        </aside>
+
+            {facts.length > 0 && (
+              <dl className="card divide-y divide-border px-6 py-2">
+                {facts.map(([label, value]) => (
+                  <div key={label} className="flex items-center justify-between gap-4 py-3.5 text-sm">
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="text-right font-medium text-primary">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </aside>
+        </div>
       </div>
-    </div>
+
+      {related.length > 0 && (
+        <section className="bg-stone py-20">
+          <div className="container-page">
+            <div className="mb-6 flex items-end justify-between gap-4">
+              <h2 className="text-3xl font-semibold tracking-[-0.03em] text-primary">More jobs</h2>
+              <Link href="/jobs" className="inline-flex items-center gap-1 text-sm font-medium text-primary hover:text-brandGreen">
+                See all jobs <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <div className="space-y-3">
+              {related.map((r) => (
+                <JobRow key={r.id} job={r} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </>
   );
 }

@@ -51,13 +51,13 @@ export default function HeaderAuth() {
       <div className="flex items-center gap-1.5">
         <Link
           href="/login"
-          className="inline-block rounded-full px-3.5 py-2 text-sm font-medium text-ink transition-colors hover:text-brandGreen"
+          className="inline-block whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-ink transition-colors hover:text-brandGreen"
         >
           Login
         </Link>
         <Link
           href="/register"
-          className="inline-block rounded-full border border-border px-3.5 py-2 text-sm font-semibold text-ink transition-colors hover:border-brandGreen hover:text-brandGreen"
+          className="inline-block whitespace-nowrap rounded-full border border-border px-3 py-2 text-sm font-semibold text-ink transition-colors hover:border-brandGreen hover:text-brandGreen"
         >
           Sign Up
         </Link>

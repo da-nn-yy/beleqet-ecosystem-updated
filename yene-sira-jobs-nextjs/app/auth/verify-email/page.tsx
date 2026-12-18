@@ -55,13 +55,13 @@ export default function VerifyEmailPage() {
           <Icon className={cn("h-7 w-7", state === "loading" && "animate-spin")} />
         </span>
         <div>
-          <p className="text-lg font-black text-primary">{title}</p>
+          <p className="text-lg font-semibold text-primary">{title}</p>
           <p className="mt-1 text-sm leading-6 text-muted">{message}</p>
         </div>
         {state !== "loading" && (
           <Link
             href="/login"
-            className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-bold text-white transition hover:bg-brandGreen"
+            className="mt-2 inline-flex h-12 w-full items-center justify-center rounded-full bg-primary text-sm font-semibold text-white transition hover:bg-brandGreen"
           >
             Continue to sign in
           </Link>

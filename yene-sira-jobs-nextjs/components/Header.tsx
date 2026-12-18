@@ -3,18 +3,35 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
-import { BriefcaseBusiness, Menu, X } from "lucide-react";
+import { ArrowRight, BriefcaseBusiness, Menu, X } from "lucide-react";
 import HeaderAuth from "@/components/HeaderAuth";
-import PostJobButton from "@/components/PostJobButton";
 import NotificationBell from "@/components/NotificationBell";
 import { useAuth } from "@/components/AuthProvider";
+import { cn } from "@/lib/utils";
 
+export function Logo({ dark = false }: { dark?: boolean }) {
+  return (
+    <Link href="/" className="inline-flex shrink-0 items-center gap-2.5" aria-label="Yene Sira home">
+      <span className="inline-flex h-8 w-8 items-center justify-center rounded-[9px] border-[1.5px] border-primary bg-lime text-primary">
+        <BriefcaseBusiness className="h-4 w-4" />
+      </span>
+      <span
+        className={cn(
+          "font-display text-[22px] font-semibold tracking-[-0.03em]",
+          dark ? "text-white" : "text-primary",
+        )}
+      >
+        Yene Sira
+      </span>
+    </Link>
+  );
+}
 
 export default function Header() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const { user } = useAuth();
-  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -26,80 +43,59 @@ export default function Header() {
   // Close the mobile menu after navigating
   useEffect(() => setOpen(false), [pathname]);
 
-  // Context-aware "For employers" link
-  const employerHref =
-    user && ["EMPLOYER", "ADMIN"].includes(user.role)
-      ? "/employer"
-      : "/post-job";
+  const isEmployer = !!user && ["EMPLOYER", "ADMIN"].includes(user.role);
+  const postHref = isEmployer ? "/employer" : "/post-job";
 
   const navItems = [
-    { label: "Find jobs", href: "/jobs" },
-    { label: "For employers", href: employerHref },
+    { label: "Jobs", href: "/jobs" },
+    { label: "Job alerts", href: "/#alerts" },
     { label: "CV maker", href: "/cv-maker" },
     { label: "Pricing", href: "/pricing" },
     { label: "About", href: "/about" },
   ];
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const isActive = (href: string) => !href.includes("#") && pathname.startsWith(href);
 
   return (
     <header
-      className={`sticky top-0 z-50 border-b bg-cream/90 backdrop-blur-xl transition-shadow ${
-        scrolled ? "border-primary/10 shadow-[0_8px_30px_rgba(4,22,3,.06)]" : "border-transparent"
-      }`}
+      className={cn(
+        "sticky top-0 z-50 border-b bg-sand/85 backdrop-blur-xl transition-colors",
+        scrolled ? "border-border" : "border-transparent",
+      )}
     >
-      <div className="container-page flex h-[72px] items-center justify-between">
-        <Link
-          href="/"
-          className="group flex items-center gap-2.5 shrink-0"
-          aria-label="Yene Sira home"
-        >
-          <span className="inline-flex h-10 w-10 items-center justify-center rounded-[14px] bg-primary text-[#d8ff3e] shadow-sm transition-transform group-hover:-rotate-3">
-            <BriefcaseBusiness className="h-5 w-5" />
-          </span>
-          <span className="text-[19px] font-extrabold tracking-[-0.04em] text-primary">
-            Yene Sira<span className="text-brandGreen">.</span>
-          </span>
-        </Link>
+      <div className="container-page flex h-[72px] items-center justify-between gap-6">
+        <Logo />
 
-        {/* Desktop nav */}
-        <nav
-          className="hidden items-center gap-1 lg:flex"
-          aria-label="Main navigation"
-        >
-          {navItems.map((item) => {
-            const active = isActive(item.href);
-            return (
+        <div className="hidden items-center gap-7 lg:flex">
+          <nav className="flex items-center gap-7" aria-label="Main navigation">
+            {navItems.map((item) => (
               <Link
                 key={item.label}
                 href={item.href}
-                className={`rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
-                  active
-                    ? "bg-primary text-white"
-                    : "text-ink/75 hover:bg-primary/5 hover:text-primary"
-                }`}
+                className={cn(
+                  "text-[15px] transition-colors",
+                  isActive(item.href) ? "text-brandGreen" : "text-primary hover:text-brandGreen",
+                )}
               >
                 {item.label}
               </Link>
-            );
-          })}
-        </nav>
-
-        {/* Desktop action area */}
-        <div className="hidden items-center gap-2 lg:flex">
-          <NotificationBell />
-          <HeaderAuth />
-          <PostJobButton />
+            ))}
+          </nav>
+          <div className="flex items-center gap-2">
+            <NotificationBell />
+            <HeaderAuth />
+            <Link href={postHref} className="btn-dark">
+              {isEmployer ? "Dashboard" : "Post a job"} <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
 
-        {/* Mobile: always-visible action icons + hamburger */}
         <div className="flex items-center gap-1.5 lg:hidden">
           <NotificationBell />
           <HeaderAuth />
           <button
             onClick={() => setOpen(!open)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-primary/10 text-primary"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-white text-primary"
             aria-label="Toggle menu"
             aria-expanded={open}
           >
@@ -108,37 +104,27 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Mobile drawer */}
       {open && (
-        <div className="border-t border-primary/10 bg-[#fffdf8] px-5 pb-6 pt-3 lg:hidden">
+        <div className="border-t border-border bg-sand px-6 pb-6 pt-2 lg:hidden">
           <nav className="flex flex-col" aria-label="Mobile navigation">
-            {navItems.map((item) => {
-              const active = isActive(item.href);
-              return (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className={`flex items-center border-b border-primary/10 py-3.5 text-sm font-semibold transition-colors ${
-                    active
-                      ? "text-brandGreen"
-                      : "text-primary hover:text-brandGreen"
-                  }`}
-                >
-                  {active && (
-                    <span className="mr-2 inline-block h-1.5 w-1.5 rounded-full bg-brandGreen" />
-                  )}
-                  {item.label}
-                </Link>
-              );
-            })}
+            {navItems.map((item) => (
+              <Link
+                key={item.label}
+                href={item.href}
+                className={cn(
+                  "border-b border-border py-4 text-[15px]",
+                  isActive(item.href) ? "text-brandGreen" : "text-primary",
+                )}
+              >
+                {item.label}
+              </Link>
+            ))}
           </nav>
-          <div className="mt-5">
-            <PostJobButton className="w-full" />
-          </div>
+          <Link href={postHref} className="btn-dark mt-5 w-full">
+            {isEmployer ? "Dashboard" : "Post a job"} <ArrowRight className="h-4 w-4" />
+          </Link>
         </div>
       )}
     </header>
   );
 }
-
