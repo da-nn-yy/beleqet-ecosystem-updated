@@ -67,7 +67,7 @@ const emptyCv: CvData = {
 };
 
 const inputClass =
-  "mt-1.5 w-full rounded-xl border border-primary/10 bg-white px-3.5 py-3 text-sm text-ink outline-none transition focus:border-brandGreen focus:ring-2 focus:ring-brandGreen/10";
+  "mt-1.5 w-full rounded-xl border border-primary/10 bg-sand/60 px-3.5 py-3 text-sm font-normal text-ink outline-none transition placeholder:text-muted/70 hover:border-primary/20 focus:border-brandGreen focus:bg-white focus:ring-4 focus:ring-brandGreen/10 focus-visible:ring-offset-0";
 
 export default function CvMakerPage() {
   const { user, ready } = useAuth();
@@ -178,30 +178,26 @@ export default function CvMakerPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f5ef]">
-      <section className="border-b border-primary/10 bg-primary text-white print:hidden">
-        <div className="container-page flex flex-col justify-between gap-8 py-12 lg:flex-row lg:items-end">
+    <div className="min-h-screen">
+      <section className="print:hidden">
+        <div className="container-page flex flex-col justify-between gap-8 pb-12 pt-16 lg:flex-row lg:items-end lg:pt-24">
           <div>
-            <p className="mb-3 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[.2em] text-[#d8ff3e]">
-              <Sparkles className="h-4 w-4" /> Free CV builder
-            </p>
-            <h1 className="text-[clamp(2.5rem,6vw,5rem)] font-black leading-none tracking-[-.055em]">
-              Build a CV that
-              <br />
-              gets you noticed.
+            <p className="eyebrow">Free CV maker</p>
+            <h1 className="display-xl mt-5 max-w-3xl text-[clamp(2.7rem,6vw,5.2rem)] text-primary">
+              Build a CV that gets you noticed.
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-6 text-white/60">
-              Complete each section, preview your CV instantly, save your draft,
-              and export a clean PDF—no payment required.
+            <p className="mt-6 max-w-xl text-lg leading-8 text-muted">
+              Fill in each section, watch your CV take shape, save your draft
+              and download a clean PDF. Free, no payment needed.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
             <button
               onClick={saveDraft}
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold hover:bg-white/10"
+              className="btn-outline"
             >
               {saved ? (
-                <Check className="h-4 w-4 text-[#d8ff3e]" />
+                <Check className="h-4 w-4" />
               ) : (
                 <Save className="h-4 w-4" />
               )}
@@ -209,7 +205,7 @@ export default function CvMakerPage() {
             </button>
             <button
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-full bg-[#d8ff3e] px-5 py-3 text-sm font-extrabold text-primary hover:bg-white"
+              className="btn-dark"
             >
               <Download className="h-4 w-4" /> Download PDF
             </button>
@@ -217,7 +213,7 @@ export default function CvMakerPage() {
         </div>
       </section>
 
-      <div className="container-page grid gap-8 py-10 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.82fr)] print:block print:p-0">
+      <div className="container-page grid gap-8 pb-24 lg:grid-cols-[minmax(0,1fr)_minmax(420px,.82fr)] print:block print:p-0">
         <div className="space-y-5 print:hidden">
           <Section
             icon={UploadCloud}
@@ -234,13 +230,13 @@ export default function CvMakerPage() {
             <button
               type="button"
               onClick={() => fileRef.current?.click()}
-              className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-primary/15 bg-[#f7f5ef] px-5 py-7 text-sm font-bold text-primary transition hover:border-brandGreen hover:bg-brandGreen/5"
+              className="flex w-full items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-primary/15 bg-sand/60 px-5 py-7 text-sm font-semibold text-primary transition hover:border-brandGreen hover:bg-brandGreen/5"
             >
               <FileText className="h-6 w-6 text-brandGreen" />
               {uploadedFile || "Choose PDF, DOC, or DOCX (max 5 MB)"}
             </button>
             {uploadError && (
-              <p role="alert" className="mt-3 rounded-xl bg-redAccent/10 px-4 py-3 text-sm font-semibold text-redAccent">
+              <p role="alert" className="mt-3 rounded-xl border border-redAccent/20 bg-redAccent/5 px-4 py-3 text-sm font-medium text-redAccent">
                 {uploadError}
               </p>
             )}
@@ -295,7 +291,7 @@ export default function CvMakerPage() {
           <Section
             icon={FileText}
             title="Professional summary"
-            subtitle="Write it yourself or let Groq create a focused draft from your details."
+            subtitle="Write it yourself, or get an AI draft based on your details."
           >
             <textarea
               rows={5}
@@ -309,13 +305,13 @@ export default function CvMakerPage() {
                 type="button"
                 onClick={generateSummary}
                 disabled={aiLoading}
-                className="inline-flex items-center gap-2 rounded-full bg-primary px-4 py-2.5 text-xs font-bold text-white transition hover:bg-brandGreen disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2.5 text-sm font-semibold text-primary transition hover:bg-primary hover:text-lime disabled:cursor-wait disabled:opacity-60"
               >
                 <Sparkles className="h-4 w-4" />{" "}
-                {aiLoading ? "Writing summary…" : "Write with Groq AI"}
+                {aiLoading ? "Writing summary…" : "Write it with AI"}
               </button>
               {aiError && (
-                <p className="text-xs font-semibold text-redAccent">
+                <p role="alert" className="text-sm font-medium text-redAccent">
                   {aiError}
                 </p>
               )}
@@ -331,10 +327,10 @@ export default function CvMakerPage() {
               {cv.experience.map((item, index) => (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-primary/10 bg-[#f7f5ef] p-4"
+                  className="rounded-xl border border-border p-4"
                 >
                   <div className="mb-3 flex items-center justify-between">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-brandGreen">
+                    <p className="eyebrow">
                       Position {index + 1}
                     </p>
                     {cv.experience.length > 1 && (
@@ -345,7 +341,8 @@ export default function CvMakerPage() {
                             cv.experience.filter((x) => x.id !== item.id),
                           )
                         }
-                        className="text-redAccent"
+                        aria-label={`Remove position ${index + 1}`}
+                        className="rounded-md p-1 text-muted transition hover:text-redAccent"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>
@@ -377,7 +374,7 @@ export default function CvMakerPage() {
                       onChange={(v) => updateExperience(item.id, "end", v)}
                     />
                   </div>
-                  <label className="mt-4 block text-xs font-bold text-ink">
+                  <label className="mt-4 block text-sm font-semibold text-ink">
                     Key achievements
                     <textarea
                       rows={3}
@@ -419,7 +416,7 @@ export default function CvMakerPage() {
               {cv.education.map((item, index) => (
                 <div
                   key={item.id}
-                  className="grid gap-3 rounded-2xl border border-primary/10 bg-[#f7f5ef] p-4 sm:grid-cols-[1fr_1fr_.5fr_auto]"
+                  className="grid gap-3 rounded-xl border border-border p-4 sm:grid-cols-[1fr_1fr_.5fr_auto]"
                 >
                   <Input
                     label="School"
@@ -449,7 +446,8 @@ export default function CvMakerPage() {
                           cv.education.filter((x) => x.id !== item.id),
                         )
                       }
-                      className="mt-7 text-redAccent"
+                      aria-label={`Remove education ${index + 1}`}
+                      className="mt-7 self-start rounded-md p-1 text-muted transition hover:text-redAccent"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -518,14 +516,14 @@ function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section className="rounded-[24px] border border-primary/10 bg-white p-5 sm:p-6">
-      <div className="mb-5 flex gap-3">
-        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#d8ff3e] text-primary">
-          <Icon className="h-5 w-5" />
+    <section className="card p-5 sm:p-6">
+      <div className="mb-5 flex gap-3.5">
+        <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] border-[1.5px] border-primary bg-lime text-primary">
+          <Icon className="h-[18px] w-[18px]" />
         </span>
         <div>
-          <h2 className="font-extrabold text-primary">{title}</h2>
-          <p className="mt-0.5 text-xs text-muted">{subtitle}</p>
+          <h2 className="font-display text-lg font-semibold text-primary">{title}</h2>
+          <p className="mt-0.5 text-sm text-muted">{subtitle}</p>
         </div>
       </div>
       {children}
@@ -546,7 +544,7 @@ function Input({
   placeholder?: string;
 }) {
   return (
-    <label className="block text-xs font-bold text-ink">
+    <label className="block text-sm font-semibold text-ink">
       {label}
       <input
         type={type}
@@ -563,7 +561,7 @@ function AddButton({ label, onClick }: { label: string; onClick: () => void }) {
     <button
       type="button"
       onClick={onClick}
-      className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-brandGreen"
+      className="mt-4 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 text-sm font-semibold text-primary transition hover:border-primary"
     >
       <Plus className="h-4 w-4" /> {label}
     </button>
@@ -576,12 +574,12 @@ function CvPreview({ cv }: { cv: CvData }) {
     .map((x) => x.trim())
     .filter(Boolean);
   return (
-    <div className="min-h-[760px] overflow-hidden bg-white shadow-[0_20px_60px_rgba(4,22,3,.12)] print:min-h-0 print:shadow-none">
+    <div className="min-h-[760px] overflow-hidden rounded-2xl border border-border bg-white shadow-[0_24px_60px_-20px_rgba(20,20,15,.25)] print:min-h-0 print:rounded-none print:border-0 print:shadow-none">
       <div className="bg-primary px-8 py-9 text-white">
-        <p className="text-3xl font-black tracking-tight">
+        <p className="font-display text-3xl font-semibold tracking-[-0.03em]">
           {cv.fullName || "Your Name"}
         </p>
-        <p className="mt-1 text-sm font-bold text-[#d8ff3e]">
+        <p className="mt-1 text-sm font-semibold text-lime">
           {cv.title || "Professional title"}
         </p>
         <div className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-white/65">
@@ -611,7 +609,7 @@ function CvPreview({ cv }: { cv: CvData }) {
                 <div key={x.id} className="mb-4">
                   <div className="flex justify-between gap-4">
                     <div>
-                      <p className="text-sm font-extrabold">
+                      <p className="text-sm font-semibold">
                         {x.role || "Role"}
                       </p>
                       <p className="text-xs font-semibold text-brandGreen">
@@ -642,7 +640,7 @@ function CvPreview({ cv }: { cv: CvData }) {
               .map((x) => (
                 <div key={x.id} className="mb-3 flex justify-between gap-3">
                   <div>
-                    <p className="text-xs font-extrabold">{x.qualification}</p>
+                    <p className="text-xs font-semibold">{x.qualification}</p>
                     <p className="text-[11px] text-muted">{x.school}</p>
                   </div>
                   <p className="text-[10px] text-muted">{x.year}</p>
@@ -658,7 +656,7 @@ function CvPreview({ cv }: { cv: CvData }) {
               {skills.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-full bg-brandGreen/10 px-2.5 py-1 text-[10px] font-bold text-brandGreen"
+                  className="rounded-full border border-border px-2.5 py-1 text-[10px] font-medium text-primary"
                 >
                   {skill}
                 </span>
@@ -684,7 +682,7 @@ function PreviewSection({
 }) {
   return (
     <section>
-      <h3 className="mb-3 border-b-2 border-[#d8ff3e] pb-1 text-[11px] font-black uppercase tracking-[.18em]">
+      <h3 className="mb-3 border-b border-primary/15 pb-1.5 font-mono text-[10px] uppercase tracking-[.16em] text-muted">
         {title}
       </h3>
       {children}
